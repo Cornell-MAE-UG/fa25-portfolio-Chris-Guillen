@@ -23,7 +23,7 @@ Mechanical engineering student and NROTC midshipman seeking a Summer 2027 intern
 - **Cornell University, College of Engineering**  
   *Bachelor of Science in Mechanical Engineering*  
   GPA: 3.49/4.0 | Graduation: May, 2028  
-  *Relevant Courses:* Fluid Dynamics, Dynamics (MATLAB), System Dynamics (MATLAB), Mechanics of Materials, Intro to Mechanical Design (Fusion 360), Multivariable Calculus, Differential Equations, Linear Algebra, Physics (Mechanics & Heat, Electricity & Magnetism), Intro to Computing (Python), Statics and Mechanics of Solids, Thermodynamics
+  *Relevant Courses:* Fluid Dynamics, Dynamics (MATLAB), System Dynamics (MATLAB), Mechanics of Materials (Ansys), Intro to Mechanical Design (Fusion 360), Multivariable Calculus, Differential Equations, Linear Algebra, Physics (Mechanics & Heat, Electricity & Magnetism), Intro to Computing (Python), Statics and Mechanics of Solids, Thermodynamics
 
 - **Granby High School**  
   *Advanced Studies Diploma*  
