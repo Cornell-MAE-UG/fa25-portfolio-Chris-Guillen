@@ -25,9 +25,11 @@ The project is to design a 3/8 in drive, horizontally indicating torque wrench r
 
 ### Assumptions
 
-- Euler-Bernoulli beam theory (linear elastic, small deflections, plane sections remain plane)
+- Linear elastic
+- Small deflections
+- Plane sections remain plane
 - Drive rigidly clamped
-- Only the stress in the handle is considered
+- Only the stress in the handle is considered (no stress concentrations)
 - Point load at distance L
 - Uniform rectangular cross-section
 - Fully reversed loading, so $$\sigma_a = \sigma_{max}$$ and $$\sigma_m = 0$$
