@@ -3,17 +3,136 @@ layout: project
 order: 5
 title: Torque Wrench Project
 description: Designing a torque wrench for Mechanics of Materials
-technologies: [TBD]
-image: /assets/images/torque-wrench.svg
+technologies: Ansys Mechanical, Fusion 360, Granta, GoodNotes
+image: /assets/images/Torque Wrench/torque-wrench.svg
 ---
 
-*Coming soon.* This page will hold my torque wrench project for Mechanics of Materials.
+## Introduction
 
-## Design
+<figure>
+  <img src="{{ '/assets/images/Torque Wrench/Generic_Design.png' | relative_url }}" alt="Schematic of the baseline torque wrench" width="600">
+  <figcaption>Figure 1: Schematic of the baseline torque wrench. The drive sits at the origin, the handle runs along x, and the user applies a lateral load P in the y direction at distance L, producing torque T about z. The handle has thickness b and width h (the dimension in the bending plane).</figcaption>
+</figure>
 
-TBD
+The project is to design a 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. The first step is to analyze the baseline design shown above (M42 steel, L = 16 in, b = 0.5 in, h = 0.45 in) by hand and with FEM, then use those results to design an improved wrench that meets every requirement: deflection of at least 1 in at the rated torque, $$X_o \geq 2$$ for strength, $$X_K \geq 2$$ for crack growth from a 0.04 in crack, and $$X_S \geq 1.5$$ for fatigue at $$10^5$$ cycles of fully reversed loading.
 
-## Analysis
+## Baseline Hand Calculations
+
+<figure>
+  <img src="{{ '/assets/images/Torque Wrench/Cantilever_Beam_Representation.png' | relative_url }}" alt="Top-view free body diagram of the handle as a cantilever" width="600">
+  <figcaption>Figure 2: Top-view free body diagram. The handle is modeled as a cantilever clamped at the drive, with lateral load P at x = L and reaction force R<sub>y</sub> and reaction torque T at the drive.</figcaption>
+</figure>
+
+### Assumptions
+
+- Euler-Bernoulli beam theory (linear elastic, small deflections, plane sections remain plane)
+- Drive rigidly clamped
+- Only the stress in the handle is considered
+- Point load at distance L
+- Uniform rectangular cross-section
+- Fully reversed loading, so $$\sigma_a = \sigma_{max}$$ and $$\sigma_m = 0$$
+- Crack modeled as an edge crack in bending with F = 1.12
+
+### Equilibrium
+
+If you take the thing to be a cantilevered beam:
+
+You get
+
+$$\sum F_y = 0 = P - R_y$$
+
+Which gives you
+
+$$R_y = P$$
+
+Summing the moments around the extrusion (the drive):
+
+$$\sum M_0 = T - PL = 0$$
+
+Which gives you
+
+$$T = PL \quad \text{or} \quad P = \frac{T}{L}$$
+
+The internal moment is
+
+$$M(x) = P(L - x)$$
+
+with its maximum at x = 0:
+
+$$M_{max} = PL = T$$
+
+### Section Properties
+
+For the rectangular cross-section:
+
+$$I = \frac{b h^3}{12}, \qquad c = \frac{h}{2}$$
+
+### Maximum Normal Stress
+
+$$\sigma_{max} = \frac{M_{max} \, c}{I}$$
+
+### Deflection
+
+$$EI u'' = P(L - x)$$
+
+$$EI u' = P\left(Lx - \frac{x^2}{2}\right) + C_1, \qquad u'(0) = 0 \Rightarrow C_1 = 0$$
+
+$$EI u = P\left(\frac{L x^2}{2} - \frac{x^3}{6}\right) + C_2, \qquad u(0) = 0 \Rightarrow C_2 = 0$$
+
+$$\delta = u(L) = \frac{P L^3}{3EI}$$
+
+### Safety Factors
+
+Strength:
+
+$$X_o = \frac{s_u}{\sigma_{max}}$$
+
+Crack growth (edge crack in bending, Dowling Fig. 8.13a):
+
+$$K_I = 1.12 \, \sigma_{max} \sqrt{\pi a}, \qquad X_K = \frac{K_{IC}}{K_I}$$
+
+Fatigue, where $$\sigma_f$$ is the Granta fatigue strength at $$10^5$$ cycles, R = -1:
+
+$$X_S = \frac{\sigma_f}{\sigma_a}$$
+
+### Weight and Cost
+
+$$W = \rho b h L, \qquad \text{Cost} = W \times (\$/\text{lb})$$
+
+### Results
+
+| Quantity | Value | Requirement | Pass/Fail |
+|---|---|---|---|
+| $$P$$ | 37.5 lbf | | |
+| $$I$$ | 3.797e-3 in<sup>4</sup> | | |
+| $$\sigma_{max}$$ | 35.56 ksi | | |
+| $$\delta$$ | 0.421 in | >= 1 in | Fail |
+| $$X_o$$ | 10.4 | >= 2 | Pass |
+| $$K_I$$ | 14.1 ksi*sqrt(in) | | |
+| $$X_K$$ | 1.06 | >= 2 | Fail |
+| $$X_S$$ | 4.22 | >= 1.5 | Pass |
+| Weight | 1.04 lb | | |
+| Cost | $6.26 | | |
+
+These values match the sample output provided in the assignment, which verifies the calculations.
+
+<!-- TODO: insert torque_wrench.py code block and output -->
+
+## Baseline FEM Analysis
+
+## Comparison of Hand Calculations and FEM
+
+## Improved Design
+
+I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture. It is a solid body torque wrench with a flatter rectangular section at the top for the connecting 
+
+## CAD Model
+
+## FEM of Improved Design
+
+## Reflection
+
+## My Design Analysis
 
 TBD
 
