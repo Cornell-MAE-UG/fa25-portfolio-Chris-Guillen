@@ -132,7 +132,7 @@ I chose a basic cylindrical design for my torque wrench due to how easy it is to
 
 ## FEM of Improved Design
 
-## Reflection
+
 
 ## My Design Analysis
 
@@ -141,3 +141,21 @@ TBD
 ## Testing and Results
 
 TBD
+
+
+## Reflection Questions
+**1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
+
+The wrench cannot look chopped because otherwise people would not buy it. The original square form factor is terrible ergonomically, which is why I changed mine to cylindrical. It also needs to look similar to other tools people have used in the past so they are not discouraged when they buy it. Safety wise, the material needs to be predictable when it seems like it is about to fail, and should only be allowed ot fail in a safe manner. If we have a torque wrench and lets say it cracks because of overloading, it needs to be a safe crack that doesn't create an explosion of the material that could hurt someone. We don't want it to get there in the first place so idealy you can tell when the tool needs to be repaired or replaced. 
+
+**2. What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?**
+
+I would like to be able to create proper engineering drawings so that the manufacturers does not have to make any guesses as to what my intended design was. 
+
+**3. Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?**
+
+It is very important to talk to engineers and senior engineers aroud you who have been there longer. Collaborating on a design always brings new information and ideas that you may not have every even thought about. I would also read into the desing for similar tools, as some of the design choices for them were driven by the same contraints. 
+
+**4. As you consider the above questions, why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?**
+
+Lifelong learning is crucial because you will never be abe to understand everything in its entirety, and having multiple ideas to pull from important to be able to create new things or create systems between ideas you may have never even thought possible.
