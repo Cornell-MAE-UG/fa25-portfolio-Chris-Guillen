@@ -118,6 +118,69 @@ $$W = \rho b h L, \qquad \text{Cost} = W \times (\$/\text{lb})$$
 
 These values match the sample output provided in the assignment, which verifies the calculations.
 
+### Baseline Hand Calculation Code
+
+The script below implements the equations above and reproduces the results table.
+
+```python
+# Torque wrench calculations for MAE 3270
+# Units: inches, psi, lbf
+
+from math import sqrt, pi
+
+# ---- Inputs (M42 steel) ----
+name = "M42 Steel"
+M = 600.0           # max torque (lbf-in)
+L = 16.0            # length from drive to where load is applied (in)
+h = 0.45            # thickness in the bending plane (in)
+b = 0.5             # width (in)
+E = 32e6            # Young's modulus (psi)
+su = 370e3          # ultimate tensile strength (psi)
+KIC = 15e3          # fracture toughness (psi * sqrt(in))
+sfatigue = 150e3    # fatigue strength from Granta, 10^5 cycles, R = -1 (psi)
+a = 0.04            # assumed crack depth (in)
+
+# ---- Beam properties ----
+I = b * h**3 / 12   # second moment of area (in^4)
+c = h / 2           # distance from neutral axis to outer fiber (in)
+
+# ---- Stress and deflection ----
+P = M / L                              # force at the handle end (lbf)
+sigma_max = M * c / I                  # max bending stress (psi)
+deflection = P * L**3 / (3 * E * I)    # cantilever tip deflection (in)
+
+# ---- Safety factors ----
+X_strength = su / sigma_max
+K_I = 1.12 * sigma_max * sqrt(pi * a)  # stress intensity, edge crack in bending
+X_crack = KIC / K_I
+X_fatigue = sfatigue / sigma_max
+
+# ---- Print results ----
+print("Material:", name)
+print("Stress and deflection analysis")
+print("  load at handle end =", round(P, 1), "lbf")
+print("  load point deflection =", round(deflection, 3), "in")
+print("  max normal stress =", round(sigma_max / 1000, 2), "ksi")
+print("Safety factor results")
+print("  safety factor for strength =", round(X_strength, 2))
+print("  safety factor for crack growth =", round(X_crack, 2))
+print("  safety factor for fatigue =", round(X_fatigue, 2))
+```
+
+Output:
+
+```text
+Material: M42 Steel
+Stress and deflection analysis
+  load at handle end = 37.5 lbf
+  load point deflection = 0.421 in
+  max normal stress = 35.56 ksi
+Safety factor results
+  safety factor for strength = 10.41
+  safety factor for crack growth = 1.06
+  safety factor for fatigue = 4.22
+```
+
 <!-- TODO: insert torque_wrench.py code block and output -->
 
 ## Baseline FEM Analysis
