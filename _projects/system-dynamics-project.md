@@ -1,6 +1,6 @@
 ---
 layout: project
-order: 2
+order: 4
 title: "Oh B-Rudder: Position Control of an Uncrewed Boat"
 description: State-space model and P vs PD position control of a GARC uncrewed surface vessel
 technologies: [MATLAB, Control System Toolbox, GNU Octave]

@@ -1,6 +1,6 @@
 ---
 layout: project
-order: 5
+order: 6
 title: Torque Wrench Project
 description: Designing a torque wrench for Mechanics of Materials
 technologies: Ansys Mechanical, Fusion 360, Granta, GoodNotes
