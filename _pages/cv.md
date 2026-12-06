@@ -15,8 +15,7 @@ permalink: /cv/
 ---
 
 #### Objective
-Mechanical engineering student and NROTC midshipman seeking a Summer 2027 internship in naval and maritime mechanical engineering.
-
+Mechanical engineering student and NROTC midshipman interested in robotics, and naval and maritime systems.
 ---
 
 #### Education

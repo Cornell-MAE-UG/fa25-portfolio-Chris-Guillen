@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Chris Guillen
+title: Christopher Guillen-Chacon
 ---
 
 ## About Me

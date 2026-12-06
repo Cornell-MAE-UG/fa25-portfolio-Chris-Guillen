@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Chris Guillen - Portfolio
+title: Christopher Guillen-Chacon - Portfolio
 permalink: /projects/
 ---
 
