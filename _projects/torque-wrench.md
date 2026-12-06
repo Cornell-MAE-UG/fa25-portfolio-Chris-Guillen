@@ -130,15 +130,15 @@ from math import sqrt, pi
 
 # ---- Inputs (M42 steel) ----
 name = "M42 Steel"
-M = 600.0           # max torque (lbf-in)
-L = 16.0            # length from drive to where load is applied (in)
-h = 0.45            # thickness in the bending plane (in)
-b = 0.5             # width (in)
-E = 32e6            # Young's modulus (psi)
-su = 370e3          # ultimate tensile strength (psi)
-KIC = 15e3          # fracture toughness (psi * sqrt(in))
-sfatigue = 150e3    # fatigue strength from Granta, 10^5 cycles, R = -1 (psi)
-a = 0.04            # assumed crack depth (in)
+M = 600.0        # max torque (lbf-in)
+L = 16.0         # length from drive to where load is applied (in)
+h = 0.45         # thickness in the bending plane (in)
+b = 0.5          # width (in)
+E = 32e6         # Young's modulus (psi)
+su = 370e3       # ultimate tensile strength (psi)
+KIC = 15e3       # fracture toughness (psi * sqrt(in))
+sfatigue = 150e3 # fatigue strength from Granta, 10^5 cycles, R = -1 (psi)
+a = 0.04         # assumed crack depth (in)
 
 # ---- Beam properties ----
 I = b * h**3 / 12   # second moment of area (in^4)
@@ -151,7 +151,7 @@ deflection = P * L**3 / (3 * E * I)    # cantilever tip deflection (in)
 
 # ---- Safety factors ----
 X_strength = su / sigma_max
-K_I = 1.12 * sigma_max * sqrt(pi * a)  # stress intensity, edge crack in bending
+K_I = 1.12 * sigma_max * sqrt(pi * a)  # stress intensity
 X_crack = KIC / K_I
 X_fatigue = sfatigue / sigma_max
 
