@@ -7,16 +7,18 @@ technologies: [TBD]
 image: /assets/images/fluid-dissection.jpg
 ---
 
-*Coming soon.* This page will hold my fluid-mechanical dissection project, including a video explaining the fluid mechanics behind the device I take apart.
+proper write-up of the fluid mechanics is on its way but the deadline showed up before i could get to it yayayayaya.
 
-## Device
+## Videos
 
-TBD
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin-bottom: 1.5em;">
+  <iframe src="https://www.youtube.com/embed/9XilwhGCuy8" title="Fluid-Mechanical Dissection: Video 1" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
 
-## Video
-
-TBD
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin-bottom: 1.5em;">
+  <iframe src="https://www.youtube.com/embed/ZIj3GWRkzwo" title="Fluid-Mechanical Dissection: Video 2" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+</div>
 
 ## Fluid Mechanics Explanation
 
-TBD
+Coming soon I promise
