@@ -4,7 +4,7 @@ order: 4
 title: "Oh B-Rudder: Position Control of an Uncrewed Boat"
 description: State-space model and P vs PD position control of a GARC uncrewed surface vessel
 technologies: [MATLAB, Control System Toolbox, GNU Octave]
-image: /assets/images/system-dynamics.svg
+image: /assets/images/system-dynamics/garc.jpg
 ---
 
 MAE 3260 (System Dynamics) group project, Cornell. Our group modeled and controlled a GARC-class uncrewed surface vessel. My part was the state-space model of the boat's forward position, the frequency-domain analysis, the comparison of P and PD control, and an interactive MATLAB simulator.
