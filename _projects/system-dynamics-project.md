@@ -9,7 +9,6 @@ image: /assets/images/system-dynamics/garc.jpg
 
 MAE 3260 (System Dynamics) group project, Cornell. Our group modeled and controlled a GARC-class uncrewed surface vessel. My part was the state-space model of the boat's forward position, the frequency-domain analysis, the comparison of P and PD control, and an interactive MATLAB simulator.
 
-Code: [Chris-Guillen/USV-sim](https://github.com/Chris-Guillen/USV-sim) (my analysis is `chris/chris_position_ss.m`, the simulator is `sim/boat_sim.m`).
 
 Report: [MAE 3260 Final Group Work Report (PDF)]({{ '/assets/files/MAE3260_FinalGroupWork_Report.pdf' | relative_url }})
 
