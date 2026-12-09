@@ -3,7 +3,7 @@ layout: project
 order: 6
 title: Torque Wrench Project
 description: Designing a torque wrench for Mechanics of Materials
-technologies: Ansys Discovery, Fusion 360, Granta, GoodNotes
+technologies: Ansys Discovery, Ansys Mechanical, Fusion 360, Granta, GoodNotes
 image: /assets/images/Torque Wrench/Wrench.png
 ---
 
@@ -185,13 +185,29 @@ Safety factor results
 
 ## Baseline FEM Analysis
 
-## Comparison of Hand Calculations and FEM
-<!-- TODO: hand calc vs FEM comparison table and explanation -->
+The baseline geometry was set up in Ansys Discovery and transferred to Ansys Mechanical for solving and probing. The handle uses M42 properties (E = 32 Msi). The drive faces are fixed, representing the clamped drive, and a 37.5 lbf lateral force (x direction) is applied to the end face at L = 16 in. The mesh used a fixed sizing with a 0.06 in maximum face size and a 1.2 growth rate, giving several elements across the 0.45 in width. Results reported are the normal stress along the handle axis (z) and the directional deformation in the load direction (x).
 
-| Quantity | Hand calc | FEM (peak) | FEM (probed on handle) | Difference |
-|:---|---:|---:|---:|---:|
-| Max normal stress | 35.56 ksi | [peak] ksi | [probe] ksi | [%] |
-| Load-point deflection | 0.421 in | [FEM] in | — | [%] |
+<figure>
+  <img src="{{ '/assets/images/Torque Wrench/Baseline_Ansys_Stress.png' | relative_url }}" alt="Ansys Mechanical normal stress along the handle of the baseline wrench" width="600">
+  <figcaption>Figure 4: Normal stress along the handle (z axis). The probe just outside the drive reads 34,031 psi; the 95,591 psi maximum occurs at the sharp corner where the handle meets the drive.</figcaption>
+</figure>
+
+<figure>
+  <img src="{{ '/assets/images/Torque Wrench/Baseline_Ansys_Deformation.png' | relative_url }}" alt="Ansys Mechanical directional deformation of the baseline wrench in the load direction" width="600">
+  <figcaption>Figure 5: Directional deformation in the load direction (x). The load point deflects 0.473 in.</figcaption>
+</figure>
+
+## Comparison of Hand Calculations and FEM
+
+| Quantity | Hand calc | FEM | Difference |
+|:---|---:|---:|---:|
+| Normal stress near the drive | 35.56 ksi | 34.03 ksi (probe) | −4.3% |
+| Peak normal stress | 35.56 ksi | 95.59 ksi (drive corner) | — |
+| Load-point deflection | 0.421 in | 0.473 in | +12.4% |
+
+**Stress.** Away from the drive, the FEM normal stress agrees with $$\sigma = Mc/I$$ to within about 4%. Part of the difference is the probe location: it sits just outside the drive, where the bending moment $$M = P(L - x)$$ is slightly lower than the $$M = T$$ used in the hand calculation. The FEM maximum of 95.6 ksi occurs at the sharp re-entrant corner where the handle meets the fixed drive. Beam theory does not capture this stress concentration, and at a perfectly sharp corner the FEM stress keeps rising as the mesh is refined, so this peak is a numerical singularity rather than a physical design stress. A real wrench would fillet this corner, and the handle stress is the appropriate value to design against.
+
+**Deflection.** The FEM deflection is 12.4% larger than the hand calculation. Euler-Bernoulli beam theory assumes a perfectly rigid clamp at the drive and ignores shear deformation. In the FEM, the region around the drive flexes slightly and the beam deforms in shear, both of which add deflection. A difference of this size is expected for a short, deep section clamped through a small drive.
 
 ## Improved Design
 
@@ -205,14 +221,14 @@ I chose a basic cylindrical design for my torque wrench due to how easy it is to
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/My_Torque_Wrench.png' | relative_url }}" alt="Sketch of the improved torque wrench design: rectangular block at the drive with a round handle" width="600">
-  <figcaption>Figure 4: Sketch of my design</figcaption>
+  <figcaption>Figure 6: Sketch of my design</figcaption>
 </figure>
 
 Using this design and the same assumptions as earlier, I modeled this lever as a cantilevered beam:
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/MyWrench_Cantilever.jpeg' | relative_url }}" alt="Cantilever beam model of the improved design" width="600">
-  <figcaption>Figure 5: Cantilever beam model of my torque wrench design</figcaption>
+  <figcaption>Figure 7: Cantilever beam model of my torque wrench design</figcaption>
 </figure>
 
 The starting dimensions are:
@@ -246,7 +262,7 @@ I selected 4 candidate materials in Granta EduPack using the Level 3 database, r
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Granta_Material_Selection.png' | relative_url }}" alt="Granta EduPack chart of fracture toughness vs. Young's modulus for metals" width="600">
-  <figcaption>Figure 6: Fracture toughness vs. Young's modulus for metals (Granta EduPack, Level 3). Teal points pass all selection constraints. The four labeled candidates were selected for hand-calculation comparison.</figcaption>
+  <figcaption>Figure 8: Fracture toughness vs. Young's modulus for metals (Granta EduPack, Level 3). Teal points pass all selection constraints. The four labeled candidates were selected for hand-calculation comparison.</figcaption>
 </figure>
 
 Almost all of the materials that passed every constraint were steels. I chose four materials that spanned all across the leftover candidate materials:
