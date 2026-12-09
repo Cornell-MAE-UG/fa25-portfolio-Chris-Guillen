@@ -189,7 +189,7 @@ Safety factor results
 
 ## Improved Design
 
-I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture, and is also easier to grip. It is a solid body torque wrench with a flatter rectangular section at the top for the connecting, similar how wrenches have a different shaped drive head. 
+I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture, and is also easier to grip. It is a solid body torque wrench with a flatter rectangular section at the top for the drive, similar how wrenches have a different shaped drive head. 
 
 ### Material Selection
 
@@ -203,7 +203,7 @@ $$\sigma_{max} \leq \frac{K_{IC}}{X_K (1.12) \sqrt{\pi a}} = \frac{K_{IC}}{2 (1.
 
 For a fixed geometry, the deflection we can reach is therefore limited by $$K_{IC}/E$$, so we want a material with high fracture toughness relative to its stiffness. M42 has $$K_{IC} \approx 15$$ ksi√in and E = 32 Msi, which is why it fails the crack requirement.
 
-I selected 4 candidate materials in Granta EduPack using the Level 3 database, restricting it to metals. I then plotted fracture toughness against the Young's modulus on log-log axes, and applied various limit stages to filter the candidates. Ranking on $$K_{IC}/E$$ alone at first selected soft solders (bismuth-tin and indium alloys), which have a high $$K_{IC}/E$$ but almost no strength, so I added strength limits.
+I selected 4 candidate materials in Granta EduPack using the Level 3 database, restricting it to metals. I then plotted fracture toughness against the Young's modulus on log-log axes, and applied various limiting stages to filter the candidates. Ranking on $$K_{IC}/E$$ alone at first only selected soft solders, which have a high $$K_{IC}/E$$ but almost no strength, so I added strength limits.
 
 | Constraint | Limit | Reason |
 |---|---|---|
@@ -228,9 +228,16 @@ Almost all of the materials that passed every constraint were steels. I chose fo
 
 Granta gives a range for each property, so I used the low range of each property for my hand calculations.
 
-<!-- TODO: candidate property table (E, yield, K_IC, fatigue, density, price, corrosion, machinability) and hand-calc results -->
+| Material | \( \delta \) (in) | \( X_o \) | \( X_K \) | \( X_S \) | Weight (lb) | Result |
+|:---|---:|---:|---:|---:|---:|:---:|
+| **AISI 4340, Q&T 425°C** | **1.08** | **3.88** | **3.95** | **1.64** | **1.48** | **Pass** |
+| A-286, solution treated & aged | 1.10 | [yield ÷ 45.8] | 9.01 | 1.29 | 1.51 | **Fail** (fatigue) |
+| 15-5PH, H1150M | 1.12 | 1.64 | 13.63 | 1.15 | 1.49 | **Fail** (yield, fatigue) |
+| P20 (mold) | 1.08 | 2.27 | 1.32 | 0.68 | 1.48 | **Fail** (crack, fatigue) |
+| *Requirement* | *≥ 1* | *≥ 2* | *≥ 2* | *≥ 1.5* | — | — |
 
 ## CAD Model
+
 
 ## FEM of Improved Design
 
