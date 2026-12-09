@@ -191,9 +191,13 @@ I chose a basic cylindrical design for my torque wrench due to how easy it is to
   <figcaption>Figure 3: Sketch of my design</figcaption>
 </figure>
 
-Using this design, I was able to make the following hand generic hand calculations, and create a python script:
+Using this design and the same assumptions as earlier, I modeled this lever as a cantilevered beam:
 
-I decided to make the rectangular portion of it a bit larger than the baseline deseign because that is the section carrying the most torque. I also decided to make the full thing longer so that it can meet the 1 inch deflection easier.
+<figure>
+  <img src="{{ '/assets/images/Torque Wrench/MyWrench_Cantilever.png' | relative_url }}" alt="Top-view free body diagram of the handle as a cantilever" width="600">
+  <figcaption>Figure 4: Cantilever beam model of my torque wrench design</figcaption>
+</figure>
+
 
 ### Material Selection
 
