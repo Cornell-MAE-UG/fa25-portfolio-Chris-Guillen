@@ -232,7 +232,7 @@ Almost all of the materials that passed every constraint were steels. I chose fo
 
 Granta gives a range for each property, so I used the low range of each property for my hand calculations.
 
-| Material | \( \delta \) (in) | \( X_o \) | \( X_K \) | \( X_S \) | Weight (lb) | Result |
+| Material | $$\delta$$ (in) | $$X_o$$ | $$X_K$$ | $$X_S$$ | Weight (lb) | Result |
 |:---|---:|---:|---:|---:|---:|:---:|
 | **AISI 4340, Q&T 425°C** | **1.08** | **3.88** | **3.95** | **1.64** | **1.48** | **Pass** |
 | A-286, solution treated & aged | 1.10 | [yield ÷ 45.8] | 9.01 | 1.29 | 1.51 | **Fail** (fatigue) |
