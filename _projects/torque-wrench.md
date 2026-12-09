@@ -3,7 +3,7 @@ layout: project
 order: 6
 title: Torque Wrench Project
 description: Designing a torque wrench for Mechanics of Materials
-technologies: Ansys Mechanical, Fusion 360, Granta, GoodNotes
+technologies: Ansys Discovery, Fusion 360, Granta, GoodNotes
 image: /assets/images/Torque Wrench/Wrench.png
 ---
 
@@ -33,7 +33,7 @@ The project is to design a 3/8 in drive, horizontally indicating torque wrench r
 - Point load at distance L
 - Uniform rectangular cross-section
 - Fully reversed loading, so $$\sigma_a = \sigma_{max}$$ and $$\sigma_m = 0$$
-- Crack modeled as an edge crack in bending with F = tbd
+- Crack modeled as an edge crack in bending with F = 1.12
 
 ### Equilibrium
 
@@ -105,16 +105,16 @@ $$W = \rho b h L, \qquad \text{Cost} = W \times (\$/\text{lb})$$
 
 | Quantity | Value | Requirement | Pass/Fail |
 |---|---|---|---|
-| $$P$$ | 37.5 lbf | | |
-| $$I$$ | 3.797e-3 in<sup>4</sup> | | |
-| $$\sigma_{max}$$ | 35.56 ksi | | |
+| $$P$$ | 37.5 lbf | — | — |
+| $$I$$ | 3.797e-3 in<sup>4</sup> | — | — |
+| $$\sigma_{max}$$ | 35.56 ksi | — | — |
 | $$\delta$$ | 0.421 in | >= 1 in | Fail |
 | $$X_o$$ | 10.4 | >= 2 | Pass |
-| $$K_I$$ | 14.1 ksi*sqrt(in) | | |
+| $$K_I$$ | 14.1 ksi*sqrt(in) | — | — |
 | $$X_K$$ | 1.06 | >= 2 | Fail |
 | $$X_S$$ | 4.22 | >= 1.5 | Pass |
-| Weight | 1.04 lb | | |
-| Cost | $6.26 | | |
+| Weight | 1.04 lb | — | — |
+| Cost | $6.26 | — | — |
 
 These values match the sample output provided in the assignment, which verifies the calculations.
 
@@ -181,23 +181,40 @@ Safety factor results
 ## Baseline FEM Analysis
 
 ## Comparison of Hand Calculations and FEM
-They match yayayayayayayayayayayay
+<!-- TODO: hand calc vs FEM comparison table and explanation -->
+
+| Quantity | Hand calc | FEM (peak) | FEM (probed on handle) | Difference |
+|:---|---:|---:|---:|---:|
+| Max normal stress | 35.56 ksi | [peak] ksi | [probe] ksi | [%] |
+| Load-point deflection | 0.421 in | [FEM] in | — | [%] |
+
 ## Improved Design
+
+### Design Approach
+
+The baseline failed the deflection and crack growth requirements. The approach was to choose a concept geometry, select a material for that geometry, and then verify the design with hand calculations and FEM.
+
+### Concept Geometry
 
 I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture, and is also easier to grip. It is a solid body torque wrench with a flatter rectangular section at the top for the drive, similar how wrenches have a different shaped drive head. Here is a schematic of my design:
 
 <figure>
-  <img src="{{ '/assets/images/Torque Wrench/My_Torque_Wrench.png' | relative_url }}" alt="Top-view free body diagram of the handle as a cantilever" width="600">
+  <img src="{{ '/assets/images/Torque Wrench/My_Torque_Wrench.png' | relative_url }}" alt="Sketch of the improved torque wrench design: rectangular block at the drive with a round handle" width="600">
   <figcaption>Figure 3: Sketch of my design</figcaption>
 </figure>
 
 Using this design and the same assumptions as earlier, I modeled this lever as a cantilevered beam:
 
 <figure>
-  <img src="{{ '/assets/images/Torque Wrench/MyWrench_Cantilever.jpeg' | relative_url }}" alt="Top-view free body diagram of the handle as a cantilever" width="600">
+  <img src="{{ '/assets/images/Torque Wrench/MyWrench_Cantilever.jpeg' | relative_url }}" alt="Cantilever beam model of the improved design" width="600">
   <figcaption>Figure 4: Cantilever beam model of my torque wrench design</figcaption>
 </figure>
 
+The starting dimensions are:
+
+- Handle length increased from L = 16 in to L = 24 in, since deflection scales with L², while keeping a usable wrench length.
+- Block widened from h = 0.45 in to h = 0.75 in (b = 0.5 in), since the bending moment is largest at the drive (M = T).
+- Round handle with d = 0.5 in, matching the block thickness b so it sits flush; it is easy to grip and machine, and it is the part designed to flex.
 
 ### Material Selection
 
@@ -217,14 +234,14 @@ I selected 4 candidate materials in Granta EduPack using the Level 3 database, r
 |---|---|---|
 | Recyclable | Yes | Environmental requirement |
 | Fresh-water durability | Acceptable or Excellent | Corrosion resistance (M42 is "acceptable") |
-| Price | 5 $/lb | Low cost |
+| Price | [PRICE LIMIT] $/lb | Low cost |
 | Yield strength | >= 80 ksi | $$X_o = 2$$ at the required handle stress |
 | Fracture toughness | >= 35 ksi√in | $$X_K = 2$$ for a 0.04 in crack |
 | Fatigue strength at $$10^7$$ cycles | >= 60 ksi | $$X_S = 1.5$$ ($$10^7$$-cycle data is conservative for the $$10^5$$-cycle requirement) |
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Granta_Material_Selection.png' | relative_url }}" alt="Granta EduPack chart of fracture toughness vs. Young's modulus for metals" width="600">
-  <figcaption>Figure 3: Fracture toughness vs. Young's modulus for metals (Granta EduPack, Level 3). Teal points pass all selection constraints. The four labeled candidates were selected for hand-calculation comparison.</figcaption>
+  <figcaption>Figure 5: Fracture toughness vs. Young's modulus for metals (Granta EduPack, Level 3). Teal points pass all selection constraints. The four labeled candidates were selected for hand-calculation comparison.</figcaption>
 </figure>
 
 Almost all of the materials that passed every constraint were steels. I chose four materials that spanned all across the leftover candidate materials:
@@ -236,6 +253,10 @@ Almost all of the materials that passed every constraint were steels. I chose fo
 
 Granta gives a range for each property, so I used the low range of each property for my hand calculations.
 
+### Candidate Check at the Concept Geometry
+
+Each candidate was evaluated at the concept geometry (L = 24 in, d = 0.5 in, maximum stress 45.8 ksi at the step). Only AISI 4340 passes every requirement.
+
 | Material | $$\delta$$ (in) | $$X_o$$ | $$X_K$$ | $$X_S$$ | Weight (lb) | Result |
 |:---|---:|---:|---:|---:|---:|:---:|
 | **AISI 4340, Q&T 425°C** | **1.08** | **3.88** | **3.95** | **1.64** | **1.48** | **Pass** |
@@ -244,6 +265,10 @@ Granta gives a range for each property, so I used the low range of each property
 | P20 (mold) | 1.08 | 2.27 | 1.32 | 0.68 | 1.48 | **Fail** (crack, fatigue) |
 | *Requirement* | *≥ 1* | *≥ 2* | *≥ 2* | *≥ 1.5* | — | — |
 
+### Final Design Hand Calculations
+
+<!-- TODO: two-section deflection derivation, design code block and output, requirements checklist -->
+
 ## CAD Model
 
 
@@ -251,28 +276,23 @@ Granta gives a range for each property, so I used the low range of each property
 
 
 
-## My Design Analysis
-
-TBD
-
-## Testing and Results
-
-TBD
-
-
 ## Reflection Questions
 **1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
 
-The wrench cannot look chopped because otherwise people would not buy it. The original square form factor is terrible ergonomically, which is why I changed mine to cylindrical. It also needs to look similar to other tools people have used in the past so they are not discouraged when they buy it. Safety wise, the material needs to be predictable when it seems like it is about to fail, and should only be allowed ot fail in a safe manner. If we have a torque wrench and lets say it cracks because of overloading, it needs to be a safe crack that doesn't create an explosion of the material that could hurt someone. We don't want it to get there in the first place so idealy you can tell when the tool needs to be repaired or replaced. 
+The wrench cannot look chopped because otherwise people would not buy it. The original square form factor is terrible ergonomically, which is why I changed mine to cylindrical. It also needs to look similar to other tools people have used in the past so they are not discouraged when they buy it. Safety wise, the material needs to be predictable when it seems like it is about to fail, and should only be allowed to fail in a safe manner. If we have a torque wrench and lets say it cracks because of overloading, it needs to be a safe crack that doesn't create an explosion of the material that could hurt someone. We don't want it to get there in the first place so ideally you can tell when the tool needs to be repaired or replaced. 
 
 **2. What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?**
 
-I would like to be able to create proper engineering drawings so that the manufacturers does not have to make any guesses as to what my intended design was. 
+I would like to be able to create proper engineering drawings so that the manufacturer does not have to make any guesses as to what my intended design was. 
+
+<!-- TODO: expand this answer -->
 
 **3. Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?**
 
-It is very important to talk to engineers and senior engineers aroud you who have been there longer. Collaborating on a design always brings new information and ideas that you may not have every even thought about. I would also read into the desing for similar tools, as some of the design choices for them were driven by the same contraints. 
+It is very important to talk to engineers and senior engineers around you who have been there longer. Collaborating on a design always brings new information and ideas that you may not have ever even thought about. I would also read into the design for similar tools, as some of the design choices for them were driven by the same constraints. 
 
 **4. As you consider the above questions, why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?**
 
-Lifelong learning is crucial because you will never be abe to understand everything in its entirety, and having multiple ideas to pull from important to be able to create new things or create systems between ideas you may have never even thought possible.
+Lifelong learning is crucial because you will never be able to understand everything in its entirety, and having multiple ideas to pull from is important to be able to create new things or create systems between ideas you may have never even thought possible.
+
+<!-- TODO: expand this answer -->
