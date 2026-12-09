@@ -33,7 +33,12 @@ The project is to design a 3/8 in drive, horizontally indicating torque wrench r
 - Point load at distance L
 - Uniform rectangular cross-section
 - Fully reversed loading, so $$\sigma_a = \sigma_{max}$$ and $$\sigma_m = 0$$
-- Crack modeled as an edge crack in bending with F = 1.12
+- Crack modeled as an edge crack in bending (Dowling Fig. 8.13a). With $$\alpha = a/h = 0.04/0.45 = 0.089$$, the chart gives $$F \approx 1.05$$; the shallow-crack limit $$F = 1.12$$ is used as a conservative value. For the round handle, Fig. 8.13a is an approximation.
+
+<figure>
+  <img src="{{ '/assets/images/Torque Wrench/Fig_8.13_Dow.png' | relative_url }}" alt="Dowling Fig. 8.13: stress intensity factor F versus a/b for an edge crack in bending" width="600">
+  <figcaption>Figure 3: Dowling Fig. 8.13, stress intensity factor F for an edge crack in bending. Curve (a) is used. The chart's b is the depth in the bending plane, which is h for the wrench.</figcaption>
+</figure>
 
 ### Equilibrium
 
@@ -200,14 +205,14 @@ I chose a basic cylindrical design for my torque wrench due to how easy it is to
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/My_Torque_Wrench.png' | relative_url }}" alt="Sketch of the improved torque wrench design: rectangular block at the drive with a round handle" width="600">
-  <figcaption>Figure 3: Sketch of my design</figcaption>
+  <figcaption>Figure 4: Sketch of my design</figcaption>
 </figure>
 
 Using this design and the same assumptions as earlier, I modeled this lever as a cantilevered beam:
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/MyWrench_Cantilever.jpeg' | relative_url }}" alt="Cantilever beam model of the improved design" width="600">
-  <figcaption>Figure 4: Cantilever beam model of my torque wrench design</figcaption>
+  <figcaption>Figure 5: Cantilever beam model of my torque wrench design</figcaption>
 </figure>
 
 The starting dimensions are:
@@ -241,7 +246,7 @@ I selected 4 candidate materials in Granta EduPack using the Level 3 database, r
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Granta_Material_Selection.png' | relative_url }}" alt="Granta EduPack chart of fracture toughness vs. Young's modulus for metals" width="600">
-  <figcaption>Figure 5: Fracture toughness vs. Young's modulus for metals (Granta EduPack, Level 3). Teal points pass all selection constraints. The four labeled candidates were selected for hand-calculation comparison.</figcaption>
+  <figcaption>Figure 6: Fracture toughness vs. Young's modulus for metals (Granta EduPack, Level 3). Teal points pass all selection constraints. The four labeled candidates were selected for hand-calculation comparison.</figcaption>
 </figure>
 
 Almost all of the materials that passed every constraint were steels. I chose four materials that spanned all across the leftover candidate materials:
