@@ -194,7 +194,7 @@ I chose a basic cylindrical design for my torque wrench due to how easy it is to
 Using this design and the same assumptions as earlier, I modeled this lever as a cantilevered beam:
 
 <figure>
-  <img src="{{ '/assets/images/Torque Wrench/MyWrench_Cantilever.png' | relative_url }}" alt="Top-view free body diagram of the handle as a cantilever" width="600">
+  <img src="{{ '/assets/images/Torque Wrench/MyWrench_Cantilever.jpeg' | relative_url }}" alt="Top-view free body diagram of the handle as a cantilever" width="600">
   <figcaption>Figure 4: Cantilever beam model of my torque wrench design</figcaption>
 </figure>
 
