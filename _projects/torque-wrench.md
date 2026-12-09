@@ -11,7 +11,7 @@ image: /assets/images/Torque Wrench/Wrench.png
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Generic_Design.png' | relative_url }}" alt="Schematic of the baseline torque wrench" width="600">
-  <figcaption>Figure 1: Schematic of the baseline torque wrench. The drive sits at the origin, the handle runs along x, and the user applies a lateral load P in the y direction at distance L, producing torque T about z. The handle has thickness b and width h (the dimension in the bending plane).</figcaption>
+  <figcaption>Figure 1: Schematic of the baseline torque wrench.</figcaption>
 </figure>
 
 The project is to design a 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. The first step is to analyze the baseline design shown above (M42 steel, L = 16 in, b = 0.5 in, h = 0.45 in) by hand and with FEM, then use those results to design an improved wrench that meets every requirement: deflection of at least 1 in at the rated torque, $$X_o \geq 2$$ for strength, $$X_K \geq 2$$ for crack growth from a 0.04 in crack, and $$X_S \geq 1.5$$ for fatigue at $$10^5$$ cycles of fully reversed loading.
@@ -33,11 +33,11 @@ The project is to design a 3/8 in drive, horizontally indicating torque wrench r
 - Point load at distance L
 - Uniform rectangular cross-section
 - Fully reversed loading, so $$\sigma_a = \sigma_{max}$$ and $$\sigma_m = 0$$
-- Crack modeled as an edge crack in bending with F = 1.12
+- Crack modeled as an edge crack in bending with F = tbd
 
 ### Equilibrium
 
-If you mode the wrench as a cantilevered beam:
+If you model the wrench as a cantilevered beam:
 
 You get
 
@@ -123,9 +123,6 @@ These values match the sample output provided in the assignment, which verifies 
 The script below implements the equations above and reproduces the results table.
 
 ```python
-# Torque wrench calculations for MAE 3270
-# Units: inches, psi, lbf
-
 from math import sqrt, pi
 
 # ---- Inputs (M42 steel) ----
@@ -155,7 +152,7 @@ K_I = 1.12 * sigma_max * sqrt(pi * a)  # stress intensity
 X_crack = KIC / K_I
 X_fatigue = sfatigue / sigma_max
 
-# ---- Print results ----
+# ---- Printing results ----
 print("Material:", name)
 print("Stress and deflection analysis")
 print("  load at handle end =", round(P, 1), "lbf")
@@ -181,15 +178,22 @@ Safety factor results
   safety factor for fatigue = 4.22
 ```
 
-<!-- TODO: insert torque_wrench.py code block and output -->
-
 ## Baseline FEM Analysis
 
 ## Comparison of Hand Calculations and FEM
-
+They match yayayayayayayayayayayay
 ## Improved Design
 
-I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture, and is also easier to grip. It is a solid body torque wrench with a flatter rectangular section at the top for the drive, similar how wrenches have a different shaped drive head. 
+I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture, and is also easier to grip. It is a solid body torque wrench with a flatter rectangular section at the top for the drive, similar how wrenches have a different shaped drive head. Here is a schematic of my design:
+
+<figure>
+  <img src="{{ '/assets/images/Torque Wrench/My_Torque_Wrench.png' | relative_url }}" alt="Top-view free body diagram of the handle as a cantilever" width="600">
+  <figcaption>Figure 3: Sketch of my design</figcaption>
+</figure>
+
+Using this design, I was able to make the following hand generic hand calculations, and create a python script:
+
+I decided to make the rectangular portion of it a bit larger than the baseline deseign because that is the section carrying the most torque. I also decided to make the full thing longer so that it can meet the 1 inch deflection easier.
 
 ### Material Selection
 
