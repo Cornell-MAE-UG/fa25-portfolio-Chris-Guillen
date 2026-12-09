@@ -272,13 +272,26 @@ Each candidate was evaluated at the concept geometry (L = 24 in, d = 0.5 in, max
 
 ### Final Design Hand Calculations
 
-<!-- TODO: two-section deflection derivation, design code block and output, requirements checklist -->
+
+| Feature | Variable | Value |
+|:---|:---:|---:|
+| Material | — | AISI 4340, oil quenched & tempered at 425°C |
+| Drive center to load point | $$L$$ | 24 in |
+| Block length behind drive center | $$L_{back}$$ | 0.5 in |
+| Drive center to step | $$L_{flat}$$ | 1.5 in |
+| Block width (bending plane) | $$h$$ | 0.75 in |
+| Block thickness | $$b$$ | 0.5 in |
+| Round handle diameter | $$d$$ | 0.5 in |
+| Fillet radius at step | $$r_f$$ | 0.06 in |
+| Square drive size | $$a$$ | 0.375 in (3/8 in) |
+| Drive height above block | $$H_d$$ | 0.44 in |
+| Total length (drive center to handle end) | — | 24 in |
+| Weight | $$W$$ | 1.48 lb |
 
 ## CAD Model
 
 
 ## FEM of Improved Design
-
 
 
 ## Reflection Questions
