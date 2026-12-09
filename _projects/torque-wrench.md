@@ -37,7 +37,7 @@ The project is to design a 3/8 in drive, horizontally indicating torque wrench r
 
 ### Equilibrium
 
-If you take the thing to be a cantilevered beam:
+If you mode the wrench as a cantilevered beam:
 
 You get
 
@@ -189,7 +189,7 @@ Safety factor results
 
 ## Improved Design
 
-I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture. It is a solid body torque wrench with a flatter rectangular section at the top for the connecting 
+I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture, and is also easier to grip. It is a solid body torque wrench with a flatter rectangular section at the top for the connecting, similar how wrenches have a different shaped drive head. 
 
 ### Material Selection
 
@@ -203,7 +203,7 @@ $$\sigma_{max} \leq \frac{K_{IC}}{X_K (1.12) \sqrt{\pi a}} = \frac{K_{IC}}{2 (1.
 
 For a fixed geometry, the deflection we can reach is therefore limited by $$K_{IC}/E$$, so we want a material with high fracture toughness relative to its stiffness. M42 has $$K_{IC} \approx 15$$ ksi√in and E = 32 Msi, which is why it fails the crack requirement.
 
-The material was selected in Granta EduPack using the Level 3 database, restricted to metals. Fracture toughness was plotted against Young's modulus on log-log axes, and limit stages were applied to filter the candidates. Ranking on $$K_{IC}/E$$ alone at first selected soft solders (bismuth-tin and indium alloys), which have a high $$K_{IC}/E$$ but almost no strength, so strength limits were added.
+I selected 4 candidate materials in Granta EduPack using the Level 3 database, restricting it to metals. I then plotted fracture toughness against the Young's modulus on log-log axes, and applied various limit stages to filter the candidates. Ranking on $$K_{IC}/E$$ alone at first selected soft solders (bismuth-tin and indium alloys), which have a high $$K_{IC}/E$$ but almost no strength, so I added strength limits.
 
 | Constraint | Limit | Reason |
 |---|---|---|
@@ -219,14 +219,14 @@ The material was selected in Granta EduPack using the Level 3 database, restrict
   <figcaption>Figure 3: Fracture toughness vs. Young's modulus for metals (Granta EduPack, Level 3). Teal points pass all selection constraints. The four labeled candidates were selected for hand-calculation comparison.</figcaption>
 </figure>
 
-Almost all of the materials that passed every constraint were steels. Four candidates spanning the high-toughness region were chosen for detailed hand calculations:
+Almost all of the materials that passed every constraint were steels. I chose four materials that spanned all across the leftover candidate materials:
 
 - Stainless steel, martensitic, 15-5PH, H1150M
 - Iron-base superalloy, A-286, solution treated and aged
 - Low alloy steel, AISI 4340, oil quenched and tempered at 425°C
 - Tool steel, low carbon, AISI P20 (mold)
 
-Granta gives a range for each property, so the low end of each range is used in the hand calculations to stay conservative.
+Granta gives a range for each property, so I used the low range of each property for my hand calculations.
 
 <!-- TODO: candidate property table (E, yield, K_IC, fatigue, density, price, corrosion, machinability) and hand-calc results -->
 
