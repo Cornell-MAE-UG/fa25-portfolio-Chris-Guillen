@@ -11,7 +11,7 @@ hide_header_image: true
 
 ## Introduction
 
-This project was to design a 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. We first had to analyze the baseline design shown in Figure 1 by hand and with FEM, then use those results to design an improved wrench that meets the following requirements: deflection of at least 1 in at the rated torque, $$X_o \geq 2$$ for strength, $$X_K \geq 2$$ for crack growth from a 0.04 in crack, and $$X_S \geq 1.5$$ for fatigue at $$10^5$$ cycles of fully reversed loading.
+This project was to design a 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. I first had to analyze the baseline design shown in Figure 1 by hand and with FEM, then use those results to design an improved wrench that meets the following requirements: deflection of at least 1 in at the rated torque, $$X_o \geq 2$$ for strength, $$X_K \geq 2$$ for crack growth from a 0.04 in crack, and $$X_S \geq 1.5$$ for fatigue at $$10^5$$ cycles of fully reversed loading.
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Generic_Design.png' | relative_url }}" alt="Schematic of the baseline torque wrench" width="600">
@@ -28,7 +28,7 @@ This project was to design a 3/8 in drive, horizontally indicating torque wrench
 | $$X_S$$ (fatigue, nominal) | 4.22 | 1.64 at $$10^7$$ cycles, 1.95 at $$10^5$$ cycles | ≥ 1.5 | **Pass** |
 | Weight / material cost | 1.04 lb / $6.26 | 1.48 lb / $1.32 | — | — |
 
-The final design meets every requirement on the nominal stresses used in the hand calculations. FEM analysis shows a stress concentration at the handle fillet where the fatigue safety factor is 1.38, which I discuss in the FEM and Conclusion sections.
+My final design meets every requirement on the nominal stresses used in the hand calculations. FEM analysis shows a stress concentration at the handle fillet where the fatigue safety factor is 1.38, which I discuss in the FEM and Conclusion sections.
 
 ## Baseline Hand Calculations
 
@@ -66,7 +66,7 @@ Which gives you
 
 $$R_y = P$$
 
-Summing the moments around the extrusion (the drive):
+Summing the moments around the extrusion:
 
 $$\sum M_0 = T - PL = 0$$
 
@@ -114,7 +114,7 @@ $$X \equiv \sigma_u / \max(|\sigma_1|, |\sigma_2|)$$
 
 which reduces to this for uniaxial bending).
 
-Crack growth (edge crack in bending, Dowling Fig. 8.13a), where S is the nominal bending stress (the stress without a crack, $$S = \sigma_{max}$$ from beam theory) and F = 1.12 from Dowling Fig. 8.13a:
+Crack growth, where S is the nominal bending stress and F = 1.12 from Dowling Fig. 8.13a:
 
 $$K_I = S F \sqrt{\pi a}, \qquad X_K = \frac{K_{IC}}{K_I}$$
 
@@ -340,7 +340,9 @@ Safety factors use the same formulas as the baseline with $$\sigma_{max}$$. For 
 
 $$X_o = \frac{\sigma_0}{\sigma_{vm}} = \frac{\sigma_0}{\sigma_{max}}$$
 
-since for the uniaxial bending stress at the surface, $$\sigma_{vm} = |\sigma_{max}|$$.
+since for the uniaxial bending stress at the surface,
+
+$$\sigma_{vm} = |\sigma_{max}|$$
 
 The script below implements these equations with the 4340 Granta low-end values.
 
@@ -457,7 +459,7 @@ Weight and cost
 | Fatigue, $$X_S$$ | 1.64 | ≥ 1.5 | **Pass** |
 | Max normal stress (at step) | 45.8 ksi | — | — |
 | Weight | 1.48 lb | — | — |
-| Material cost | $1.32 (baseline M42: $6.26) | — | — |
+| Material cost | $1.32 | — | — |
 
 ### Weight, Cost and Environmental Summary
 
@@ -489,7 +491,7 @@ The final design is 0.44 lb heavier than the baseline because the handle is long
 | Block thickness | $$b$$ | 0.5 in |
 | Round handle diameter | $$d$$ | 0.5 in |
 | Fillet radius at step | $$r_f$$ | 0.06 in |
-| Square drive size | $$a$$ | 0.375 in (3/8 in) |
+| Square drive size | $$a$$ | 0.375 in |
 | Drive height above block | $$H_d$$ | 0.44 in |
 | Total length (drive center to handle end) | — | 24 in |
 | Weight | $$W$$ | 1.48 lb |
@@ -519,9 +521,9 @@ I imported the final design into Ansys Discovery as a STEP file from Fusion 360,
 | Peak normal stress | 45.84 ksi | 64.68 ksi | Fillet | — |
 | Load-point deflection | 1.081 in | 1.104 in | Load point | +2.2% |
 
-The FEM confirms the design. The stress at the step and the load-point deflection agree with the hand calculations within 2.2%, and the deflection exceeds the 1 in requirement. The agreement is closer than for the baseline because the long, slender round handle behaves more like an ideal Euler-Bernoulli beam, so shear deformation and drive flexibility contribute less.
+The FEM confirms the design. The stress at the step and the load-point deflection agree with the hand calculations within 2.2%, and the deflection exceeds the 1 in requirement. The agreement is closer than for the baseline because the long, slender round handle behaves more like an ideal beam theory loading, so shear deformation and drive flexibility contribute less.
 
-Unlike the baseline, the peak stress here is not a singularity: the 0.06 in fillet gives the corner a finite radius, so the 64.7 ksi peak is a physical stress concentration with $$K_t \approx 64.7/45.8 = 1.41$$. At the peak, the strength and crack safety factors still pass ($$X_o = 178/64.7 = 2.75$$, $$X_K = 2.80$$). Fatigue cracks start at stress concentrations, so the peak was also checked against fatigue. Using $$\sigma_a$$ at $$10^7$$ cycles (75.3 ksi) gives $$X_S = 1.16$$, but the requirement is only $$\hat{N} = 10^5$$ cycles. The 4340 fatigue strength, $$\sigma_a$$ at $$\hat{N} = 10^5$$ cycles (R = −1, Granta low end), is 89.4 ksi. At the nominal handle stress this gives $$X_S = 89.4/45.8 = 1.95$$ (nominal), comfortably above 1.5, but at the fillet peak it gives $$X_S = 89.4/64.7 = 1.38$$ (fillet), slightly below the requirement. The fillet is therefore the fatigue-critical location. Increasing the fillet radius to about 0.125 in would reduce $$K_t$$ to roughly 1.25 and bring the fillet $$X_S$$ above 1.5, so a production version of this wrench would use the larger fillet.
+Unlike the baseline, the peak stress here is not a singularity: the 0.06 in fillet gives the corner a finite radius, so the 64.7 ksi peak is a physical stress concentration with $$K_t \approx 64.7/45.8 = 1.41$$. At the peak, the strength and crack safety factors still pass ($$X_o = 178/64.7 = 2.75$$, $$X_K = 2.80$$). Fatigue cracks start at stress concentrations, so I also checked the peak against fatigue. Using $$\sigma_a$$ at $$10^7$$ cycles (75.3 ksi) gives $$X_S = 1.16$$, but the requirement is only $$\hat{N} = 10^5$$ cycles. The 4340 fatigue strength, $$\sigma_a$$ at $$\hat{N} = 10^5$$ cycles (Granta low end), is 89.4 ksi. At the nominal handle stress this gives $$X_S = 89.4/45.8 = 1.95$$ (nominal), comfortably above 1.5, but at the fillet peak it gives $$X_S = 89.4/64.7 = 1.38$$ (fillet), slightly below the requirement. The fillet is therefore the fatigue-critical location. Increasing the fillet radius to about 0.125 in would reduce $$K_t$$ to roughly 1.25 and bring the fillet $$X_S$$ above 1.5, so a production version of this wrench would use the larger fillet.
 
 ## Conclusion
 
