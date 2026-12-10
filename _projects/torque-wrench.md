@@ -502,11 +502,11 @@ The final design was imported into Ansys Discovery as a STEP file from Fusion 36
   <figcaption>Figure 12: Directional deformation in the load direction (y) at true scale, with the undeformed outline. The load point deflects 1.104 in.</figcaption>
 </figure>
 
-| Quantity | Hand calc | FEM | Difference |
-|:---|---:|---:|---:|
-| Normal stress at step | 45.84 ksi | 45.17 ksi (probe) | −1.5% |
-| Peak normal stress | 45.84 ksi | 64.68 ksi (fillet) | — |
-| Load-point deflection | 1.081 in | 1.104 in | +2.2% |
+| Quantity | Hand calc | FEM | FEM location | Difference |
+|:---|:---:|:---:|:---:|:---:|
+| Normal stress at step | 45.84 ksi | 45.17 ksi | Probe at step | −1.5% |
+| Peak normal stress | 45.84 ksi | 64.68 ksi | Fillet | — |
+| Load-point deflection | 1.081 in | 1.104 in | Load point | +2.2% |
 
 The FEM confirms the design. The stress at the step and the load-point deflection agree with the hand calculations within 2.2%, and the deflection exceeds the 1 in requirement. The agreement is closer than for the baseline because the long, slender round handle behaves more like an ideal Euler-Bernoulli beam, so shear deformation and drive flexibility contribute less.
 
