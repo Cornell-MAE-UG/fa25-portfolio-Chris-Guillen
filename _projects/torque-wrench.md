@@ -312,7 +312,6 @@ I ealuated each material using my chosen geometry, and from the candiate materia
 
 AISI 4340 offers the best overall combination of yield strength, fracture toughness and fatigue strength among the candidates, at the lowest price. Fatigue is its limiting requirement.
 
-P20 passed the Granta screens only because its fracture toughness and fatigue strength ranges overlap the limits. At the low-end values used here it fails both.
 
 ### Final Design Hand Calculations
 
