@@ -472,10 +472,6 @@ Weight and cost
 
 The final design is 0.44 lb heavier than the baseline because the handle is longer, but its material cost is about one fifth of the baseline's ($1.32 vs. $6.26) because low-alloy 4340 is far cheaper than M42 tool steel. 4340 is recyclable and functionally recyclable, meaning it can be recycled back into the same grade, and about 40% of current supply is recycled material. Its fresh-water durability is rated acceptable, the same as the baseline; for use in a shop environment the wrench would be given a corrosion-resistant finish such as black oxide or chrome plating, as is standard for steel hand tools. 4340 forms well (hot and cold forming are rated excellent), but in the quenched and tempered condition its recommended machining speed is low (34 sfm), so in production the handle would be machined or forged before the final heat treatment.
 
-### How the Wrench Indicates Torque
-
-Like a classic beam-type torque wrench, this design would use a separate pointer rod fixed to the drive block that runs parallel to the handle but carries no load, so it stays straight while the handle bends. A scale mounted on the handle near the grip moves past the pointer tip, and the user reads torque from the pointer's position on the scale. Because the deflection is linear in the torque ($$\delta \propto T$$), the scale is linear: the handle deflects about 1.08 in at 600 in-lbf, or about 0.18 in per 100 in-lbf. The 1 in minimum deflection requirement makes sure the graduations are far enough apart to read. The pointer and scale were not modeled in CAD or FEM because they carry no load and do not affect the handle's stress or deflection.
-
 ## CAD Model
 
 <figure>
