@@ -15,9 +15,9 @@ imagealt: Final torque wrench design
   <figcaption>Figure 1: Schematic of the baseline torque wrench.</figcaption>
 </figure>
 
-The project is to design a 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. The first step is to analyze the baseline design shown above (M42 steel, L = 16 in, b = 0.5 in, h = 0.45 in) by hand and with FEM, then use those results to design an improved wrench that meets every requirement: deflection of at least 1 in at the rated torque, $$X_o \geq 2$$ for strength, $$X_K \geq 2$$ for crack growth from a 0.04 in crack, and $$X_S \geq 1.5$$ for fatigue at $$10^5$$ cycles of fully reversed loading.
+This project was to design a 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. The first step was to analyze the baseline design shown above by hand and with FEM, then use those results to design an improved wrench that meets the following requirements: deflection of at least 1 in at the rated torque, $$X_o \geq 2$$ for strength, $$X_K \geq 2$$ for crack growth from a 0.04 in crack, and $$X_S \geq 1.5$$ for fatigue at $$10^5$$ cycles of fully reversed loading.
 
-### Results at a Glance
+### Abstract
 
 | | Baseline (M42) | Final design (AISI 4340) | Requirement | Final design Pass/Fail |
 |:---|:---:|:---:|:---:|:---:|
@@ -27,7 +27,7 @@ The project is to design a 3/8 in drive, horizontally indicating torque wrench r
 | $$X_S$$ (fatigue, nominal) | 4.22 | 1.64 at $$10^7$$ cycles, 1.95 at $$10^5$$ cycles | ≥ 1.5 | **Pass** |
 | Weight / material cost | 1.04 lb / $6.26 | 1.48 lb / $1.32 | — | — |
 
-The final design meets every requirement on the nominal stresses used in the hand calculations. FEM shows a stress concentration at the handle fillet where the fatigue safety factor is 1.38, discussed in the FEM and Conclusion sections.
+The final design meets every requirement on the nominal stresses used in the hand calculations. FEM analysis shows a stress concentration at the handle fillet where the fatigue safety factor is 1.38, which I discuss in the FEM and Conclusion sections.
 
 ## Baseline Hand Calculations
 
@@ -45,8 +45,8 @@ The final design meets every requirement on the nominal stresses used in the han
 - Only the stress in the handle is considered (no stress concentrations)
 - Point load at distance L
 - Uniform rectangular cross-section
-- Fully reversed loading, so $$\sigma_a = \sigma_{max}$$ and $$\sigma_m = 0$$
-- Crack modeled as an edge crack in bending (Dowling Fig. 8.13a). With $$\alpha = a/h = 0.04/0.45 = 0.089$$, the chart gives $$F \approx 1.05$$; the shallow-crack limit $$F = 1.12$$ is used as a conservative value. For the round handle, Fig. 8.13a is an approximation.
+- Fully reversible loading
+- Crack modeled as an edge crack in bending (Dowling Fig. 8.13a), with $$K_I = S F \sqrt{\pi a}$$ where S is the nominal bending stress. With $$\alpha = a/h = 0.04/0.45 = 0.089$$, the chart gives $$F \approx 1.05$$; the shallow-crack limit $$F = 1.12$$ is used as a conservative value. For the round handle, Fig. 8.13a is an approximation.
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Fig_8.13_Dow.png' | relative_url }}" alt="Dowling Fig. 8.13: stress intensity factor F versus a/b for an edge crack in bending" width="600">
@@ -85,15 +85,15 @@ $$M_{max} = PL = T$$
 
 For the rectangular cross-section:
 
-$$I = \frac{b h^3}{12}, \qquad c = \frac{h}{2}$$
+$$I = \frac{b h^3}{12}, \qquad y_{max} = \frac{h}{2}$$
 
 ### Maximum Normal Stress
 
-$$\sigma_{max} = \frac{M_{max} \, c}{I}$$
+$$\sigma = -\frac{My}{I}, \qquad \sigma_{max} = \frac{M_{max} \, y_{max}}{I}$$
 
 ### Deflection
 
-$$EI u'' = P(L - x)$$
+$$\frac{d^2u}{dx^2} = \frac{M(x)}{EI} \quad \Rightarrow \quad EI u'' = P(L - x)$$
 
 $$EI u' = P\left(Lx - \frac{x^2}{2}\right) + C_1, \qquad u'(0) = 0 \Rightarrow C_1 = 0$$
 
@@ -105,15 +105,19 @@ $$\delta = u(L) = \frac{P L^3}{3EI}$$
 
 Strength:
 
-$$X_o = \frac{s_u}{\sigma_{max}}$$
+$$X_o = \frac{\sigma_u}{\sigma_{max}}$$
 
-Crack growth (edge crack in bending, Dowling Fig. 8.13a):
+(brittle failure criterion: $$X \equiv \sigma_u / \max(|\sigma_1|, |\sigma_2|)$$, which reduces to this for uniaxial bending).
 
-$$K_I = 1.12 \, \sigma_{max} \sqrt{\pi a}, \qquad X_K = \frac{K_{IC}}{K_I}$$
+Crack growth (edge crack in bending, Dowling Fig. 8.13a), where S is the nominal bending stress (the stress without a crack, $$S = \sigma_{max}$$ from beam theory) and F = 1.12 from Dowling Fig. 8.13a:
 
-Fatigue, where $$\sigma_f$$ is the Granta fatigue strength at $$10^5$$ cycles, R = -1:
+$$K_I = S F \sqrt{\pi a}, \qquad X_K = \frac{K_{IC}}{K_I}$$
 
-$$X_S = \frac{\sigma_f}{\sigma_a}$$
+Fatigue: the loading is fully reversed: $$R = \sigma_{min}/\sigma_{max} = -1$$, so $$\sigma_m = 0$$ and $$\hat{\sigma}_a = \sigma_{max}$$.
+
+$$X_S = \frac{\sigma_a}{\hat{\sigma}_a}$$
+
+where $$\hat{\sigma}_a$$ is the service stress amplitude and $$\sigma_a$$ is the fatigue strength (stress amplitude) at the required life $$\hat{N} = 10^5$$ cycles, from Granta at R = −1.
 
 ### Weight and Cost
 
@@ -182,6 +186,8 @@ print("  safety factor for crack growth =", round(X_crack, 2))
 print("  safety factor for fatigue =", round(X_fatigue, 2))
 ```
 
+*Code variables: su = $$\sigma_u$$, sfatigue = $$\sigma_a$$ at the required life, sigma_max = $$\hat{\sigma}_a$$ = nominal $$\sigma_{max}$$, c = $$y_{max}$$.*
+
 Output:
 
 ```text
@@ -218,9 +224,9 @@ The baseline geometry was set up in Ansys Discovery and transferred to Ansys Mec
 | Peak normal stress | 35.56 ksi | 95.59 ksi (drive corner) | — |
 | Load-point deflection | 0.421 in | 0.473 in | +12.4% |
 
-**Stress.** The hand calculation predicts the nominal bending stress, $$\sigma = Mc/I$$, not the local stress at geometric discontinuities, so it should be compared with the FEM stress on the handle away from the drive, not with the FEM maximum. Away from the drive, the FEM normal stress agrees with $$\sigma = Mc/I$$ to within about 4%. Part of the difference is the probe location: it sits just outside the drive, where the bending moment $$M = P(L - x)$$ is slightly lower than the $$M = T$$ used in the hand calculation. The FEM maximum of 95.6 ksi occurs at the sharp re-entrant corner where the handle meets the fixed drive. Beam theory does not capture this stress concentration, and at a perfectly sharp corner the FEM stress keeps rising as the mesh is refined, so this peak is a numerical singularity rather than a physical design stress. A real wrench would fillet this corner, and the handle stress is the appropriate value to design against.
+**Stress.** The hand calculation predicts the nominal bending stress, $$\sigma_{max} = M\,y_{max}/I$$, not the local stress at geometric discontinuities, so it should be compared with the FEM stress on the handle away from the drive, not with the FEM maximum. Away from the drive, the FEM normal stress agrees with $$\sigma_{max} = M\,y_{max}/I$$ to within about 4%. Part of the difference is the probe location: it sits just outside the drive, where the bending moment $$M = P(L - x)$$ is slightly lower than the $$M = T$$ used in the hand calculation. The FEM maximum of 95.6 ksi occurs at the sharp re-entrant corner where the handle meets the fixed drive. Beam theory does not capture this stress concentration, and at a perfectly sharp corner the FEM stress keeps rising as the mesh is refined, so this peak is a numerical singularity rather than a physical design stress. A real wrench would fillet this corner, and the handle stress is the appropriate value to design against.
 
-**Deflection.** The FEM deflection is 12.4% larger than the hand calculation. Euler-Bernoulli beam theory assumes a perfectly rigid clamp at the drive and ignores shear deformation. In the FEM, the region around the drive flexes slightly and the beam deforms in shear, both of which add deflection. A difference of this size is expected for a short, deep section clamped through a small drive.
+**Deflection.** The FEM deflection is 12.4% larger than the hand calculation. Beam theory assumes a perfectly rigid clamp at the drive and ignores shear deformation. In the FEM, the region around the drive flexes slightly and the beam deforms in shear, both of which add deflection, therefore this difference expected for the short, deep section clamped through the small drive.
 
 ## Improved Design
 
@@ -252,17 +258,17 @@ The starting dimensions are:
 
 ### Material Selection
 
-The baseline M42 wrench fails because its deflection is too small and its crack safety factor is too low, and both problems come down to the material. Combining the deflection of the cantilever, $$\delta = \frac{M L^2}{3EI}$$, with the bending stress, $$\sigma = \frac{Mc}{I}$$, gives the deflection in terms of the maximum stress:
+The baseline M42 wrench fails because its deflection is too small and its crack safety factor is too low, and both problems come down to the material. Combining the deflection of the cantilever, $$\delta = \frac{M L^2}{3EI}$$, with the bending stress, $$\sigma_{max} = \frac{M\,y_{max}}{I}$$, gives the deflection in terms of the maximum stress:
 
-$$\delta = \frac{\sigma_{max} L^2}{3 E c}$$
+$$\delta = \frac{\sigma_{max} L^2}{3 E\, y_{max}}$$
 
-The crack requirement limits how high that stress can go:
+The crack requirement limits how high that stress can go, with the nominal stress $$S = \sigma_{max}$$ and F = 1.12:
 
-$$\sigma_{max} \leq \frac{K_{IC}}{X_K (1.12) \sqrt{\pi a}} = \frac{K_{IC}}{2 (1.12) \sqrt{\pi (0.04)}} \approx 1.26 \, K_{IC}$$
+$$S \leq \frac{K_{IC}}{X_K F \sqrt{\pi a}} = \frac{K_{IC}}{2 (1.12) \sqrt{\pi (0.04)}} \approx 1.26 \, K_{IC}$$
 
-For a fixed geometry, the deflection we can reach is therefore limited by $$K_{IC}/E$$, so we want a material with high fracture toughness relative to its stiffness. M42 has $$K_{IC} \approx 15$$ ksi√in and E = 32 Msi, which is why it fails the crack requirement.
+For a fixed geometry, the deflection we can reach is therefore limited by the material index $$K_{IC}/E$$ (Ashby), so we want a material with high fracture toughness relative to its stiffness. M42 has $$K_{IC} \approx 15$$ ksi√in and E = 32 Msi, which is why it fails the crack requirement.
 
-I selected 4 candidate materials in Granta EduPack using the Level 3 database, restricting it to metals. I then plotted fracture toughness against the Young's modulus on log-log axes, and applied various limiting stages to filter the candidates. Ranking on $$K_{IC}/E$$ alone at first only selected soft solders, which have a high $$K_{IC}/E$$ but almost no strength, so I added strength limits.
+I selected 4 candidate materials in Granta EduPack using the Level 3 database, restricting it to metals. I then plotted fracture toughness against the Young's modulus on log-log axes, and applied various limiting stages to filter the candidates. Ranking on the material index $$K_{IC}/E$$ alone at first only selected soft solders, which have a high $$K_{IC}/E$$ but almost no strength, so I added strength limits.
 
 | Constraint | Limit | Reason |
 |---|---|---|
@@ -271,7 +277,7 @@ I selected 4 candidate materials in Granta EduPack using the Level 3 database, r
 | Price | ≤ 5 $/lb | Low cost |
 | Yield strength | >= 80 ksi | $$X_o = 2$$ at the required handle stress |
 | Fracture toughness | >= 35 ksi√in | $$X_K = 2$$ for a 0.04 in crack |
-| Fatigue strength at $$10^7$$ cycles | >= 60 ksi | $$X_S = 1.5$$ ($$10^7$$-cycle data is conservative for the $$10^5$$-cycle requirement) |
+| Fatigue strength, $$\sigma_a$$ at $$10^7$$ cycles | >= 60 ksi | $$X_S = 1.5$$ ($$10^7$$-cycle data is conservative for the $$10^5$$-cycle requirement) |
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Granta_Material_Selection.png' | relative_url }}" alt="Granta EduPack chart of fracture toughness vs. Young's modulus for metals" width="600">
@@ -307,7 +313,9 @@ The final design uses the same assumptions as the baseline, with two changes: th
 
 Section properties:
 
-$$I_{flat} = \frac{b h^3}{12}, \quad c_{flat} = \frac{h}{2}, \qquad I_{round} = \frac{\pi d^4}{64}, \quad c_{round} = \frac{d}{2}$$
+$$I_{flat} = \frac{b h^3}{12}, \quad y_{max,flat} = \frac{h}{2}, \qquad I_{round} = \frac{\pi c^4}{4}, \quad c = \frac{d}{2}, \quad y_{max,round} = c = \frac{d}{2}$$
+
+where c is the radius of the round handle.
 
 Loads (P = T/L = 600/24 = 25 lbf):
 
@@ -315,15 +323,19 @@ $$M_{drive} = PL = T, \qquad M_{step} = P\,(L - L_{flat})$$
 
 Stress, checked at both locations:
 
-$$\sigma_{flat} = \frac{M_{drive}\,c_{flat}}{I_{flat}}, \qquad \sigma_{round} = \frac{M_{step}\,c_{round}}{I_{round}}, \qquad \sigma_{max} = \max(\sigma_{flat}, \sigma_{round})$$
+$$\sigma_{flat} = \frac{M_{drive}\,y_{max,flat}}{I_{flat}}, \qquad \sigma_{round} = \frac{M_{step}\,y_{max,round}}{I_{round}}, \qquad \sigma_{max} = \max(\sigma_{flat}, \sigma_{round})$$
 
-Deflection: integrate $$EI(x)\,u'' = P(L - x)$$ with $$u(0) = u'(0) = 0$$ over the two sections, which gives
+Deflection: integrate $$\frac{d^2u}{dx^2} = \frac{M(x)}{EI(x)}$$ with $$M(x) = P(L - x)$$ and $$u(0) = u'(0) = 0$$ over the two sections, which gives
 
 $$\delta = \frac{P}{3E}\left[\frac{L^3 - (L - L_{flat})^3}{I_{flat}} + \frac{(L - L_{flat})^3}{I_{round}}\right]$$
 
 This reduces to $$\delta = PL^3/3EI$$ when $$L_{flat} = 0$$.
 
-Safety factors use the same formulas as the baseline with $$\sigma_{max}$$. For the strength safety factor, the baseline used ultimate strength because M42 is brittle and fails by fracture with little yielding. 4340 is ductile, and for a torque wrench any permanent bend would ruin the calibration, so the relevant failure mode is yielding and $$X_o = s_y/\sigma_{max}$$ uses the yield strength.
+Safety factors use the same formulas as the baseline with $$\sigma_{max}$$. For the strength safety factor, the baseline used ultimate strength $$\sigma_u$$ because M42 is brittle and fails by fracture with little yielding. 4340 is ductile, and for a torque wrench any permanent bend would ruin the calibration, so the relevant failure mode is yielding and the strength safety factor uses the tensile yield strength $$\sigma_0$$:
+
+$$X_o = \frac{\sigma_0}{\sigma_{vm}} = \frac{\sigma_0}{\sigma_{max}}$$
+
+since for the uniaxial bending stress at the surface, $$\sigma_{vm} = |\sigma_{max}|$$.
 
 The script below implements these equations with the 4340 Granta low-end values.
 
@@ -416,6 +428,8 @@ print("Weight and cost")
 print("  weight =", round(weight, 2), "lb")
 print("  material cost = $", round(cost, 2))
 ```
+
+*Code variables: su = $$\sigma_0$$, sfatigue = $$\sigma_a$$ at $$10^7$$ cycles, sigma_max = $$\hat{\sigma}_a$$ = nominal $$\sigma_{max}$$, c_flat and c_round = $$y_{max}$$ of each section.*
 
 Output:
 
@@ -510,7 +524,7 @@ The final design was imported into Ansys Discovery as a STEP file from Fusion 36
 
 The FEM confirms the design. The stress at the step and the load-point deflection agree with the hand calculations within 2.2%, and the deflection exceeds the 1 in requirement. The agreement is closer than for the baseline because the long, slender round handle behaves more like an ideal Euler-Bernoulli beam, so shear deformation and drive flexibility contribute less.
 
-Unlike the baseline, the peak stress here is not a singularity: the 0.06 in fillet gives the corner a finite radius, so the 64.7 ksi peak is a physical stress concentration with $$K_t \approx 64.7/45.8 = 1.41$$. At the peak, the strength and crack safety factors still pass ($$X_o = 178/64.7 = 2.75$$, $$X_K = 2.80$$). Fatigue cracks start at stress concentrations, so the peak was also checked against fatigue. Using the 10^7-cycle strength (75.3 ksi) gives $$X_S = 1.16$$, but the requirement is only 10^5 cycles. The 4340 fatigue strength at 10^5 cycles (R = −1, Granta low end) is 89.4 ksi. At the nominal handle stress this gives $$X_S = 89.4/45.8 = 1.95$$, comfortably above 1.5, but at the fillet peak it gives $$X_S = 89.4/64.7 = 1.38$$, slightly below the requirement. The fillet is therefore the fatigue-critical location. Increasing the fillet radius to about 0.125 in would reduce $$K_t$$ to roughly 1.25 and bring the fillet $$X_S$$ above 1.5, so a production version of this wrench would use the larger fillet.
+Unlike the baseline, the peak stress here is not a singularity: the 0.06 in fillet gives the corner a finite radius, so the 64.7 ksi peak is a physical stress concentration with $$K_t \approx 64.7/45.8 = 1.41$$. At the peak, the strength and crack safety factors still pass ($$X_o = 178/64.7 = 2.75$$, $$X_K = 2.80$$). Fatigue cracks start at stress concentrations, so the peak was also checked against fatigue. Using $$\sigma_a$$ at $$10^7$$ cycles (75.3 ksi) gives $$X_S = 1.16$$, but the requirement is only $$\hat{N} = 10^5$$ cycles. The 4340 fatigue strength, $$\sigma_a$$ at $$\hat{N} = 10^5$$ cycles (R = −1, Granta low end), is 89.4 ksi. At the nominal handle stress this gives $$X_S = 89.4/45.8 = 1.95$$ (nominal), comfortably above 1.5, but at the fillet peak it gives $$X_S = 89.4/64.7 = 1.38$$ (fillet), slightly below the requirement. The fillet is therefore the fatigue-critical location. Increasing the fillet radius to about 0.125 in would reduce $$K_t$$ to roughly 1.25 and bring the fillet $$X_S$$ above 1.5, so a production version of this wrench would use the larger fillet.
 
 ## Conclusion
 
