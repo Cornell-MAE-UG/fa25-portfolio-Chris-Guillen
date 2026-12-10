@@ -255,7 +255,7 @@ I selected 4 candidate materials in Granta EduPack using the Level 3 database, r
 |---|---|---|
 | Recyclable | Yes | Environmental requirement |
 | Fresh-water durability | Acceptable or Excellent | Corrosion resistance (M42 is "acceptable") |
-| Price | [PRICE LIMIT] $/lb | Low cost |
+| Price | ≤ 5 $/lb | Low cost |
 | Yield strength | >= 80 ksi | $$X_o = 2$$ at the required handle stress |
 | Fracture toughness | >= 35 ksi√in | $$X_K = 2$$ for a 0.04 in crack |
 | Fatigue strength at $$10^7$$ cycles | >= 60 ksi | $$X_S = 1.5$$ ($$10^7$$-cycle data is conservative for the $$10^5$$-cycle requirement) |
@@ -281,7 +281,7 @@ Each candidate was evaluated at the concept geometry (L = 24 in, d = 0.5 in, max
 | Material | $$\delta$$ (in) | $$X_o$$ | $$X_K$$ | $$X_S$$ | Weight (lb) | Result |
 |:---|---:|---:|---:|---:|---:|:---:|
 | **AISI 4340, Q&T 425°C** | **1.08** | **3.88** | **3.95** | **1.64** | **1.48** | **Pass** |
-| A-286, solution treated & aged | 1.10 | [yield ÷ 45.8] | 9.01 | 1.29 | 1.51 | **Fail** (fatigue) |
+| A-286, solution treated & aged | 1.10 | 1.87 | 9.01 | 1.29 | 1.51 | **Fail** (yield, fatigue) |
 | 15-5PH, H1150M | 1.12 | 1.64 | 13.63 | 1.15 | 1.49 | **Fail** (yield, fatigue) |
 | P20 (mold) | 1.08 | 2.27 | 1.32 | 0.68 | 1.48 | **Fail** (crack, fatigue) |
 | *Requirement* | *≥ 1* | *≥ 2* | *≥ 2* | *≥ 1.5* | — | — |
@@ -326,7 +326,7 @@ su = 178e3          # yield strength (psi)
 KIC = 71.9e3        # fracture toughness (psi * sqrt(in))
 sfatigue = 75.3e3   # fatigue strength at 10^7 cycles, R = -1 (psi)
 rho = 0.283         # density (lb/in^3)
-cost_per_lb = [4340 PRICE]   # cost (dollars per lb)
+cost_per_lb = 0.889   # high end of Granta range, $/lb (conservative)
 
 # ---- Geometry inputs ----
 M = 600.0           # rated torque (lbf-in)
@@ -416,7 +416,7 @@ Safety factors
   fatigue = 1.64 pass
 Weight and cost
   weight = 1.48 lb
-  material cost = $ [1.48 × 4340 PRICE]
+  material cost = $ 1.32
 ```
 
 | Requirement | Result | Target | Pass/Fail |
@@ -427,6 +427,7 @@ Weight and cost
 | Fatigue, $$X_S$$ | 1.64 | ≥ 1.5 | **Pass** |
 | Max normal stress (at step) | 45.8 ksi | — | — |
 | Weight | 1.48 lb | — | — |
+| Material cost | $1.32 (baseline M42: $6.26) | — | — |
 
 ## CAD Model
 
@@ -477,7 +478,7 @@ The final design was imported into Ansys Discovery as a STEP file from Fusion 36
 
 The FEM confirms the design. The stress at the step and the load-point deflection agree with the hand calculations within 2.2%, and the deflection exceeds the 1 in requirement. The agreement is closer than for the baseline because the long, slender round handle behaves more like an ideal Euler-Bernoulli beam, so shear deformation and drive flexibility contribute less.
 
-Unlike the baseline, the peak stress here is not a singularity: the 0.06 in fillet gives the corner a finite radius, so the 64.7 ksi peak is a physical stress concentration with $$K_t \approx 64.7/45.8 = 1.41$$. At the peak, the strength and crack safety factors still pass ($$X_o = 178/64.7 = 2.75$$, $$X_K = 2.80$$). Fatigue cracks start at stress concentrations, so the peak was also checked against fatigue. Using the 10^7-cycle strength (75.3 ksi) gives $$X_S = 1.16$$, but the requirement is only 10^5 cycles. The 4340 fatigue strength at 10^5 cycles is [σ_f AT 1e5] ksi, giving $$X_S = $$ [σ_f AT 1e5 ÷ 64.7] at the fillet. A larger fillet radius would further reduce the concentration in a production design.
+Unlike the baseline, the peak stress here is not a singularity: the 0.06 in fillet gives the corner a finite radius, so the 64.7 ksi peak is a physical stress concentration with $$K_t \approx 64.7/45.8 = 1.41$$. At the peak, the strength and crack safety factors still pass ($$X_o = 178/64.7 = 2.75$$, $$X_K = 2.80$$). Fatigue cracks start at stress concentrations, so the peak was also checked against fatigue. Using the 10^7-cycle strength (75.3 ksi) gives $$X_S = 1.16$$, but the requirement is only 10^5 cycles. The 4340 fatigue strength at 10^5 cycles (R = −1, Granta low end) is 89.4 ksi. At the nominal handle stress this gives $$X_S = 89.4/45.8 = 1.95$$, comfortably above 1.5, but at the fillet peak it gives $$X_S = 89.4/64.7 = 1.38$$, slightly below the requirement. The fillet is therefore the fatigue-critical location. Increasing the fillet radius to about 0.125 in would reduce $$K_t$$ to roughly 1.25 and bring the fillet $$X_S$$ above 1.5, so a production version of this wrench would use the larger fillet.
 
 ## Reflection Questions
 **1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
