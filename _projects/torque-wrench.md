@@ -540,7 +540,7 @@ The wrench cannot look chopped because otherwise people would not buy it. The or
 
 **2. What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?**
 
-I would like to be able to create proper engineering drawings so that the manufacturer does not have to make any guesses as to what my intended design was. 
+I would like to be able to create proper engineering drawings so that the manufacturer does not have to make any guesses as to what my intended design was. I also would like how to learn how to use ANSYS better for iteration, and how to select materials from Granta directly in Ansys. It would also be beneficial to learn how to draw better so that I can iterate designs a lot faster. Learning which tempering, heat treatment, and cold forming or other metal processing methods to use would also facilitate material selection significantly as well. 
 
 
 
@@ -550,6 +550,6 @@ It is very important to talk to engineers and senior engineers around you who ha
 
 **4. As you consider the above questions, why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?**
 
-Lifelong learning is crucial because you will never be able to understand everything in its entirety, and having multiple ideas to pull from is important to be able to create new things or create systems between ideas you may have never even thought possible.
+Lifelong learning is crucial because you will never be able to understand everything in its entirety, and having multiple ideas to pull from is important to be able to create new things or create systems between ideas you may have never even thought possible.I envision myself approaching continuous learning by making a delibaerate effort to learn something everyday. Thus would require talking to everyone around me and learning from their specific interest. This would also require me spending time on my own, outside of what is required. 
 
 
