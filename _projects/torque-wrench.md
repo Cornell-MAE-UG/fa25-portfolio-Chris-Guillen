@@ -22,9 +22,9 @@ This project was to design a 3/8 in drive, horizontally indicating torque wrench
 
 | | Baseline (M42) | Final design (AISI 4340) | Requirement | Final design Pass/Fail |
 |:---|:---:|:---:|:---:|:---:|
-| Load-point deflection | 0.421 in (**Fail**) | 1.08 in hand / 1.10 in FEM (**Pass**) | ≥ 1 in | **Pass** |
+| Load-point deflection | 0.421 in | 1.08 in hand / 1.10 in FEM | ≥ 1 in | **Pass** |
 | $$X_o$$ (strength) | 10.4 | 3.88 | ≥ 2 | **Pass** |
-| $$X_K$$ (crack growth) | 1.06 (**Fail**) | 3.95 | ≥ 2 | **Pass** |
+| $$X_K$$ (crack growth) | 1.06 | 3.95 | ≥ 2 | **Pass** |
 | $$X_S$$ (fatigue, nominal) | 4.22 | 1.64 at $$10^7$$ cycles, 1.95 at $$10^5$$ cycles | ≥ 1.5 | **Pass** |
 | Weight / material cost | 1.04 lb / $6.26 | 1.48 lb / $1.32 | — | — |
 
@@ -531,7 +531,7 @@ I found that the baseline M42 wrench failed the deflection requirement and the c
 
 My improved design fixes this by switching to AISI 4340, which has nearly five times the fracture toughness of M42, and by lengthening the handle to 24 in with a round section so it bends more. On nominal stresses, my final design meets every requirement: 1.08 in of deflection, $$X_o = 3.88$$, $$X_K = 3.95$$ and $$X_S = 1.64$$ at $$10^7$$ cycles. I also made it cost about one fifth as much as the baseline.
 
-The main remaining limitation is the stress concentration at the fillet between the handle and the block. FEM shows a 64.7 ksi peak there, giving a fatigue safety factor of 1.38 at $$10^5$$ cycles, slightly below the 1.5 requirement. For a production version, I would increase the fillet radius to about 0.125 in to bring this above 1.5, and I would add a mesh convergence check at the fillet to confirm the peak value.
+The main remaining limitation is the stress concentration at the fillet between the handle and the block. FEM shows a 64.7 ksi peak there, giving a fatigue safety factor of 1.38 at $$10^5$$ cycles, slightly below the 1.5 requirement. For a production version, I would increase the fillet radius to about 0.125 in to bring this above 1.5.
 
 ## Reflection Questions
 **1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
