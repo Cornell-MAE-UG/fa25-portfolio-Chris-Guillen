@@ -341,10 +341,6 @@ since for the uniaxial bending stress at the surface, $$\sigma_{vm} = |\sigma_{m
 The script below implements these equations with the 4340 Granta low-end values.
 
 ```python
-# Torque wrench design check for MAE 3270 final project
-# Design: flat rectangular section at the drive, round handle after that
-# Units: inches, psi, lbf
-
 from math import sqrt, pi
 
 # ---- Material inputs (Granta low-end values) ----
@@ -540,7 +536,7 @@ The wrench cannot look chopped because otherwise people would not buy it. The or
 
 I would like to be able to create proper engineering drawings so that the manufacturer does not have to make any guesses as to what my intended design was. 
 
-<!-- TODO: expand this answer -->
+
 
 **3. Beyond Google searching and AI queries, and if your job depended on it, how would you go about acquiring the requisite knowledge and skills and where might you find needed information?**
 
@@ -550,4 +546,4 @@ It is very important to talk to engineers and senior engineers around you who ha
 
 Lifelong learning is crucial because you will never be able to understand everything in its entirety, and having multiple ideas to pull from is important to be able to create new things or create systems between ideas you may have never even thought possible.
 
-<!-- TODO: expand this answer -->
+
