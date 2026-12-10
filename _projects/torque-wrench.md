@@ -288,6 +288,152 @@ Each candidate was evaluated at the concept geometry (L = 24 in, d = 0.5 in, max
 
 ### Final Design Hand Calculations
 
+The final design uses the same assumptions as the baseline, with two changes: the cross-section is a rectangular block from the drive to the step and a round handle from the step to the load point, and the stress concentration at the step is neglected in the hand calculation (it is examined with FEM below). The edge-crack factor F = 1.12 is used as an approximation for the round handle.
+
+Section properties:
+
+$$I_{flat} = \frac{b h^3}{12}, \quad c_{flat} = \frac{h}{2}, \qquad I_{round} = \frac{\pi d^4}{64}, \quad c_{round} = \frac{d}{2}$$
+
+Loads (P = T/L = 600/24 = 25 lbf):
+
+$$M_{drive} = PL = T, \qquad M_{step} = P\,(L - L_{flat})$$
+
+Stress, checked at both locations:
+
+$$\sigma_{flat} = \frac{M_{drive}\,c_{flat}}{I_{flat}}, \qquad \sigma_{round} = \frac{M_{step}\,c_{round}}{I_{round}}, \qquad \sigma_{max} = \max(\sigma_{flat}, \sigma_{round})$$
+
+Deflection: integrate $$EI(x)\,u'' = P(L - x)$$ with $$u(0) = u'(0) = 0$$ over the two sections, which gives
+
+$$\delta = \frac{P}{3E}\left[\frac{L^3 - (L - L_{flat})^3}{I_{flat}} + \frac{(L - L_{flat})^3}{I_{round}}\right]$$
+
+This reduces to $$\delta = PL^3/3EI$$ when $$L_{flat} = 0$$.
+
+Safety factors use the same formulas as the baseline with $$\sigma_{max}$$, using yield strength for $$X_o$$ since 4340 is ductile.
+
+The script below implements these equations with the 4340 Granta low-end values.
+
+```python
+# Torque wrench design check for MAE 3270 final project
+# Design: flat rectangular section at the drive, round handle after that
+# Units: inches, psi, lbf
+
+from math import sqrt, pi
+
+# ---- Material inputs (Granta low-end values) ----
+name = "AISI 4340, oil quenched & tempered at 425C"
+E = 29.7e6          # Young's modulus (psi)
+su = 178e3          # yield strength (psi)
+KIC = 71.9e3        # fracture toughness (psi * sqrt(in))
+sfatigue = 75.3e3   # fatigue strength at 10^7 cycles, R = -1 (psi)
+rho = 0.283         # density (lb/in^3)
+cost_per_lb = [4340 PRICE]   # cost (dollars per lb)
+
+# ---- Geometry inputs ----
+M = 600.0           # rated torque (lbf-in)
+L = 24.0            # length from drive to where load is applied (in)
+L_flat = 1.5        # drive center to the step where the handle turns round (in)
+b = 0.5             # block thickness (in)
+h = 0.75            # block width in the bending plane (in)
+d = 0.5             # round handle diameter (in)
+block_back = 0.5    # block length behind the drive center (in)
+drive = 0.375       # square drive size (in)
+drive_h = 0.44      # drive height above the block (in)
+
+# ---- Requirements ----
+a = 0.04            # assumed crack depth (in)
+X_strength_req = 2.0
+X_crack_req = 2.0
+X_fatigue_req = 1.5
+deflection_req = 1.0
+
+# ---- Section properties ----
+I_flat = b * h**3 / 12      # flat section (in^4)
+c_flat = h / 2
+I_round = pi * d**4 / 64    # round section (in^4)
+c_round = d / 2
+
+# ---- Loads ----
+P = M / L                       # force at the load point (lbf)
+M_drive = P * L                 # moment at the drive, inside the flat section
+M_step = P * (L - L_flat)       # moment where the handle turns round
+
+# ---- Stresses (sigma = M c / I) ----
+sigma_flat = M_drive * c_flat / I_flat
+sigma_round = M_step * c_round / I_round
+sigma_max = max(sigma_flat, sigma_round)
+
+# ---- Load point deflection for a two-part cantilever ----
+deflection = P / (3 * E) * ((L**3 - (L - L_flat)**3) / I_flat + (L - L_flat)**3 / I_round)
+
+# ---- Safety factors (use the worst stress) ----
+X_strength = su / sigma_max
+K_I = 1.12 * sigma_max * sqrt(pi * a)
+X_crack = KIC / K_I
+X_fatigue = sfatigue / sigma_max
+
+# ---- Weight and cost ----
+volume_block = b * h * (block_back + L_flat)
+volume_drive = drive * drive * drive_h
+volume_handle = pi * d**2 / 4 * (L - L_flat)
+volume = volume_block + volume_drive + volume_handle
+weight = rho * volume
+cost = weight * cost_per_lb
+
+
+def check(value, required):
+    if value >= required:
+        return "pass"
+    else:
+        return "FAIL"
+
+
+# ---- Print results ----
+print("Material:", name)
+print("Stress and deflection")
+print("  stress in flat section =", round(sigma_flat / 1000, 2), "ksi")
+print("  stress in round handle =", round(sigma_round / 1000, 2), "ksi")
+print("  load point deflection =", round(deflection, 3), "in", check(deflection, deflection_req))
+print("Safety factors")
+print("  strength =", round(X_strength, 2), check(X_strength, X_strength_req))
+print("  crack growth =", round(X_crack, 2), check(X_crack, X_crack_req))
+print("  fatigue =", round(X_fatigue, 2), check(X_fatigue, X_fatigue_req))
+print("Weight and cost")
+print("  weight =", round(weight, 2), "lb")
+print("  material cost = $", round(cost, 2))
+```
+
+Output:
+
+```text
+Material: AISI 4340, oil quenched & tempered at 425C
+Stress and deflection
+  stress in flat section = 12.8 ksi
+  stress in round handle = 45.84 ksi
+  load point deflection = 1.081 in pass
+Safety factors
+  strength = 3.88 pass
+  crack growth = 3.95 pass
+  fatigue = 1.64 pass
+Weight and cost
+  weight = 1.48 lb
+  material cost = $ [1.48 × 4340 PRICE]
+```
+
+| Requirement | Result | Target | Pass/Fail |
+|:---|---:|:---:|:---:|
+| Load-point deflection | 1.08 in | ≥ 1 in | **Pass** |
+| Strength, $$X_o$$ | 3.88 | ≥ 2 | **Pass** |
+| Crack growth, $$X_K$$ | 3.95 | ≥ 2 | **Pass** |
+| Fatigue, $$X_S$$ | 1.64 | ≥ 1.5 | **Pass** |
+| Max normal stress (at step) | 45.8 ksi | — | — |
+| Weight | 1.48 lb | — | — |
+
+## CAD Model
+
+<figure>
+  <img src="{{ '/assets/images/Torque Wrench/Wrench.png' | relative_url }}" alt="Fusion 360 CAD model of the final torque wrench design" width="600">
+  <figcaption>Figure 9: CAD model of the final design in Fusion 360. The handle ends at the load point (x = L) for analysis; a production wrench would extend past L to form a grip. The drive is modeled as a 3/8 in square prism; a production drive would add edge chamfers and a detent ball.</figcaption>
+</figure>
 
 | Feature | Variable | Value |
 |:---|:---:|---:|
@@ -304,11 +450,34 @@ Each candidate was evaluated at the concept geometry (L = 24 in, d = 0.5 in, max
 | Total length (drive center to handle end) | — | 24 in |
 | Weight | $$W$$ | 1.48 lb |
 
-## CAD Model
-
-
 ## FEM of Improved Design
 
+The final design was imported into Ansys Discovery as a STEP file from Fusion 360, set up, and transferred to Ansys Mechanical. The material is AISI 4340 with E = 29.7 Msi. The drive faces are fixed and a 25 lbf lateral force (y direction) is applied to the handle end face at L = 24 in. The mesh uses a 0.05 in element size with quadratic elements. Results are the normal stress along the handle (x) and the directional deformation in the load direction (y), shown at true scale.
+
+<figure>
+  <img src="{{ '/assets/images/Torque Wrench/Boundary_Conditions_My_Wrench.png' | relative_url }}" alt="Boundary conditions for the final design in Ansys Mechanical" width="600">
+  <figcaption>Figure 10: FEM boundary conditions: (A) fixed drive faces, (B) 25 lbf lateral force on the handle end face at L = 24 in.</figcaption>
+</figure>
+
+<figure>
+  <img src="{{ '/assets/images/Torque Wrench/My_Design_Stress.png' | relative_url }}" alt="Normal stress in the final design" width="600">
+  <figcaption>Figure 11: Normal stress along the handle (x axis). The probe at the step reads 45,172 psi; the 64,684 psi maximum occurs at the fillet where the round handle meets the block.</figcaption>
+</figure>
+
+<figure>
+  <img src="{{ '/assets/images/Torque Wrench/My_Design_Deformation.png' | relative_url }}" alt="Directional deformation of the final design at true scale" width="600">
+  <figcaption>Figure 12: Directional deformation in the load direction (y) at true scale, with the undeformed outline. The load point deflects 1.104 in.</figcaption>
+</figure>
+
+| Quantity | Hand calc | FEM | Difference |
+|:---|---:|---:|---:|
+| Normal stress at step | 45.84 ksi | 45.17 ksi (probe) | −1.5% |
+| Peak normal stress | 45.84 ksi | 64.68 ksi (fillet) | — |
+| Load-point deflection | 1.081 in | 1.104 in | +2.2% |
+
+The FEM confirms the design. The stress at the step and the load-point deflection agree with the hand calculations within 2.2%, and the deflection exceeds the 1 in requirement. The agreement is closer than for the baseline because the long, slender round handle behaves more like an ideal Euler-Bernoulli beam, so shear deformation and drive flexibility contribute less.
+
+Unlike the baseline, the peak stress here is not a singularity: the 0.06 in fillet gives the corner a finite radius, so the 64.7 ksi peak is a physical stress concentration with $$K_t \approx 64.7/45.8 = 1.41$$. At the peak, the strength and crack safety factors still pass ($$X_o = 178/64.7 = 2.75$$, $$X_K = 2.80$$). Fatigue cracks start at stress concentrations, so the peak was also checked against fatigue. Using the 10^7-cycle strength (75.3 ksi) gives $$X_S = 1.16$$, but the requirement is only 10^5 cycles. The 4340 fatigue strength at 10^5 cycles is [σ_f AT 1e5] ksi, giving $$X_S = $$ [σ_f AT 1e5 ÷ 64.7] at the fillet. A larger fillet radius would further reduce the concentration in a production design.
 
 ## Reflection Questions
 **1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
