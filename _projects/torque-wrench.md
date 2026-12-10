@@ -19,13 +19,13 @@ The project is to design a 3/8 in drive, horizontally indicating torque wrench r
 
 ### Results at a Glance
 
-| | Baseline (M42) | Final design (AISI 4340) | Requirement |
-|:---|:---:|:---:|:---:|
-| Load-point deflection | 0.421 in (**Fail**) | 1.08 in hand / 1.10 in FEM (**Pass**) | ≥ 1 in |
-| $$X_o$$ (strength) | 10.4 | 3.88 | ≥ 2 |
-| $$X_K$$ (crack growth) | 1.06 (**Fail**) | 3.95 | ≥ 2 |
-| $$X_S$$ (fatigue, nominal) | 4.22 | 1.64 at $$10^7$$ cycles, 1.95 at $$10^5$$ cycles | ≥ 1.5 |
-| Weight / material cost | 1.04 lb / $6.26 | 1.48 lb / $1.32 | — |
+| | Baseline (M42) | Final design (AISI 4340) | Requirement | Final design Pass/Fail |
+|:---|:---:|:---:|:---:|:---:|
+| Load-point deflection | 0.421 in (**Fail**) | 1.08 in hand / 1.10 in FEM (**Pass**) | ≥ 1 in | **Pass** |
+| $$X_o$$ (strength) | 10.4 | 3.88 | ≥ 2 | **Pass** |
+| $$X_K$$ (crack growth) | 1.06 (**Fail**) | 3.95 | ≥ 2 | **Pass** |
+| $$X_S$$ (fatigue, nominal) | 4.22 | 1.64 at $$10^7$$ cycles, 1.95 at $$10^5$$ cycles | ≥ 1.5 | **Pass** |
+| Weight / material cost | 1.04 lb / $6.26 | 1.48 lb / $1.32 | — | — |
 
 The final design meets every requirement on the nominal stresses used in the hand calculations. FEM shows a stress concentration at the handle fillet where the fatigue safety factor is 1.38, discussed in the FEM and Conclusion sections.
 
