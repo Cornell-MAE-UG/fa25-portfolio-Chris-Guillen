@@ -11,7 +11,7 @@ hide_header_image: true
 
 ## Introduction
 
-This project was to design a 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. The first step was to analyze the baseline design shown in Figure 1 by hand and with FEM, then use those results to design an improved wrench that meets the following requirements: deflection of at least 1 in at the rated torque, $$X_o \geq 2$$ for strength, $$X_K \geq 2$$ for crack growth from a 0.04 in crack, and $$X_S \geq 1.5$$ for fatigue at $$10^5$$ cycles of fully reversed loading.
+This project was to design a 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. We first had to analyze the baseline design shown in Figure 1 by hand and with FEM, then use those results to design an improved wrench that meets the following requirements: deflection of at least 1 in at the rated torque, $$X_o \geq 2$$ for strength, $$X_K \geq 2$$ for crack growth from a 0.04 in crack, and $$X_S \geq 1.5$$ for fatigue at $$10^5$$ cycles of fully reversed loading.
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Generic_Design.png' | relative_url }}" alt="Schematic of the baseline torque wrench" width="600">
@@ -148,7 +148,7 @@ The script below implements the equations above and reproduces the results table
 ```python
 from math import sqrt, pi
 
-# ---- Inputs (M42 steel) ----
+#Inputs (M42 steel)
 name = "M42 Steel"
 M = 600.0        # max torque (lbf-in)
 L = 16.0         # length from drive to where load is applied (in)
@@ -160,22 +160,22 @@ KIC = 15e3       # fracture toughness (psi * sqrt(in))
 sfatigue = 150e3 # fatigue strength from Granta, 10^5 cycles, R = -1 (psi)
 a = 0.04         # assumed crack depth (in)
 
-# ---- Beam properties ----
+# Beam properties
 I = b * h**3 / 12   # second moment of area (in^4)
 c = h / 2           # distance from neutral axis to outer fiber (in)
 
-# ---- Stress and deflection ----
+# Stress and deflection
 P = M / L                              # force at the handle end (lbf)
 sigma_max = M * c / I                  # max bending stress (psi)
 deflection = P * L**3 / (3 * E * I)    # cantilever tip deflection (in)
 
-# ---- Safety factors ----
+# FoS
 X_strength = su / sigma_max
 K_I = 1.12 * sigma_max * sqrt(pi * a)  # stress intensity
 X_crack = KIC / K_I
 X_fatigue = sfatigue / sigma_max
 
-# ---- Printing results ----
+# Results
 print("Material:", name)
 print("Stress and deflection analysis")
 print("  load at handle end =", round(P, 1), "lbf")
@@ -205,7 +205,7 @@ Safety factor results
 
 ## Baseline FEM Analysis
 
-The baseline geometry was set up in Ansys Discovery and transferred to Ansys Mechanical for solving and probing. The handle uses M42 properties (E = 32 Msi). The drive faces are fixed, representing the clamped drive, and a 37.5 lbf lateral force (x direction) is applied to the end face at L = 16 in. The mesh used a fixed sizing with a 0.06 in maximum face size and a 1.2 growth rate, giving several elements across the 0.45 in width. Results reported are the normal stress along the handle axis (z) and the directional deformation in the load direction (x).
+I set up the baseline geometry in Ansys Discovery and transferred to Ansys Mechanical for solving and probing, and the simulation uses M42 steel properties. The drive faces are fixed, representing the clamped drive, and a 37.5 lbf lateral force is applied to the end face to get the 600 lb in reequirement. The mesh uses a fixed sizing with a 0.06 in maximum face size and a 1.2 growth rate, giving several elements across the 0.45 in width. Results reported are the normal stress along the handle axis (z) and the directional deformation in the load direction (x).
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Baseline_Ansys_Stress.png' | relative_url }}" alt="Ansys Mechanical normal stress along the handle of the baseline wrench" width="600">
@@ -225,36 +225,36 @@ The baseline geometry was set up in Ansys Discovery and transferred to Ansys Mec
 | Peak normal stress | 35.56 ksi | 95.59 ksi (drive corner) | — |
 | Load-point deflection | 0.421 in | 0.473 in | +12.4% |
 
-**Stress.** The hand calculation predicts the nominal bending stress, $$\sigma_{max} = M\,y_{max}/I$$, not the local stress at geometric discontinuities, so it should be compared with the FEM stress on the handle away from the drive, not with the FEM maximum. Away from the drive, the FEM normal stress agrees with $$\sigma_{max} = M\,y_{max}/I$$ to within about 4%. Part of the difference is the probe location: it sits just outside the drive, where the bending moment $$M = P(L - x)$$ is slightly lower than the $$M = T$$ used in the hand calculation. The FEM maximum of 95.6 ksi occurs at the sharp re-entrant corner where the handle meets the fixed drive. Beam theory does not capture this stress concentration, and at a perfectly sharp corner the FEM stress keeps rising as the mesh is refined, so this peak is a numerical singularity rather than a physical design stress. A real wrench would fillet this corner, and the handle stress is the appropriate value to design against.
+**Stress.** The hand calculation predicts the nominal bending stress, $$\sigma_{max} = M\,y_{max}/I$$, not the local stress at geometric discontinuities, so I compared it with the FEM stress on the handle a bit away from the drive, not with the FEM maximum. Away from the drive, the FEM normal stress agrees with $$\sigma_{max} = M\,y_{max}/I$$ to within about 4%. Part of the difference is due to the probe location, as it sits just outside the drive, where the bending moment $$M = P(L - x)$$ is slightly lower than the $$M = T$$ used in the hand calculation. The FEM maximum of 95.6 ksi occurs at the sharp corner where the handle meets the fixed drive. Beam theory does not capture this stress concentration, and would only get larger by refining the mesh. A real wrench would fillet this corner.
 
-**Deflection.** The FEM deflection is 12.4% larger than the hand calculation. Beam theory assumes a perfectly rigid clamp at the drive and ignores shear deformation. In the FEM, the region around the drive flexes slightly and the beam deforms in shear, both of which add deflection, therefore this difference expected for the short, deep section clamped through the small drive.
+**Deflection.** The FEM deflection is 12.4% larger than the hand calculation. Beam theory assumes a perfectly rigid clamp at the drive and ignores shear deformation. In the FEM, the region around the drive flexes slightly and the beam deforms in shear, both of which add deflection, therefore this difference was expected.
 
 ## Improved Design
 
 ### Design Approach
 
-The baseline failed the deflection and crack growth requirements. The approach was to choose a concept geometry, select a material for that geometry, and then verify the design with hand calculations and FEM.
+The baseline failed the deflection and crack growth requirements. My approach to the imporved design was to choose a different geometry, then select a material for that geometry, and check it passes the requirements.
 
 ### Concept Geometry
 
-I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture, and is also easier to grip. It is a solid body torque wrench with a flatter rectangular section at the top for the drive, similar how wrenches have a different shaped drive head. Here is a schematic of my design:
+I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture, and is also easier to grip and is more ergonomic. It is a solid body torque wrench with a flatter rectangular section at the top for the drive, similar how wrenches have a different shaped drive head. Here is a schematic of my design:
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/My_Torque_Wrench.png' | relative_url }}" alt="Sketch of the improved torque wrench design: rectangular block at the drive with a round handle" width="600">
   <figcaption>Figure 6: Sketch of my design</figcaption>
 </figure>
 
-Using this design and the same assumptions as earlier, I modeled this lever as a cantilevered beam:
+Using this design and the same assumptions as earlier, I modeled the wrench as a cantilevered beam:
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/MyWrench_Cantilever.jpeg' | relative_url }}" alt="Cantilever beam model of the improved design" width="600">
   <figcaption>Figure 7: Cantilever beam model of my torque wrench design</figcaption>
 </figure>
 
-The starting dimensions are:
+The following are the changes I made:
 
-- Handle length increased from L = 16 in to L = 24 in, since deflection scales with L², while keeping a usable wrench length.
-- Block widened from h = 0.45 in to h = 0.75 in (b = 0.5 in), since the bending moment is largest at the drive (M = T).
+- Increased handle length from L = 16 in to L = 24 in since deflection scales with L²
+- Widened rectangular block from h = 0.45 in to h = 0.75 in (b = 0.5 in) because the bending moment is largest at the drive L
 - Round handle with d = 0.5 in, matching the block thickness b so it sits flush; it is easy to grip and machine, and it is the part designed to flex.
 
 ### Material Selection
@@ -267,9 +267,9 @@ The crack requirement limits how high that stress can go, with the nominal stres
 
 $$S \leq \frac{K_{IC}}{X_K F \sqrt{\pi a}} = \frac{K_{IC}}{2 (1.12) \sqrt{\pi (0.04)}} \approx 1.26 \, K_{IC}$$
 
-For a fixed geometry, the deflection we can reach is therefore limited by the material index $$K_{IC}/E$$ (Ashby), so we want a material with high fracture toughness relative to its stiffness. M42 has $$K_{IC} \approx 15$$ ksi√in and E = 32 Msi, which is why it fails the crack requirement.
+For a fixed geometry, this means the deflection we can reach is limited by $$K_{IC}/E$$, so we want a material with high fracture toughness relative to its stiffness.
 
-I selected 4 candidate materials in Granta EduPack using the Level 3 database, restricting it to metals. I then plotted fracture toughness against the Young's modulus on log-log axes, and applied various limiting stages to filter the candidates. Ranking on the material index $$K_{IC}/E$$ alone at first only selected soft solders, which have a high $$K_{IC}/E$$ but almost no strength, so I added strength limits.
+I selected 4 candidate materials in Granta EduPack using the Level 3 database, restricting it to metals. I then plotted fracture toughness against the Young's modulus on log-log axes, and applied various limiting stages to filter the candidates. Ranking on the material index $$K_{IC}/E$$ alone at first only selected soft solders, which have a high $$K_{IC}/E$$ but almost no strength, so I added strength limits as well. 
 
 | Constraint | Limit | Reason |
 |---|---|---|
@@ -282,7 +282,7 @@ I selected 4 candidate materials in Granta EduPack using the Level 3 database, r
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Granta_Material_Selection.png' | relative_url }}" alt="Granta EduPack chart of fracture toughness vs. Young's modulus for metals" width="600">
-  <figcaption>Figure 8: Fracture toughness vs. Young's modulus for metals (Granta EduPack, Level 3). Teal points pass all selection constraints. The four labeled candidates were selected for hand-calculation comparison.</figcaption>
+  <figcaption>Figure 8: Fracture toughness vs. Young's modulus for metals (Granta EduPack, Level 3). Points that are not grayed out pass all selection constraints. The four labeled candidates were selected for hand-calculation comparison.</figcaption>
 </figure>
 
 Almost all of the materials that passed every constraint were steels. I chose four materials that spanned all across the leftover candidate materials:
@@ -292,11 +292,11 @@ Almost all of the materials that passed every constraint were steels. I chose fo
 - Low alloy steel, AISI 4340, oil quenched and tempered at 425°C
 - Tool steel, low carbon, AISI P20 (mold)
 
-Granta gives a range for each property, so I used the low range of each property for my hand calculations.
+Granta gives a range for each material property, so I used the low range of each property for my hand calculations.
 
 ### Candidate Check at the Concept Geometry
 
-Each candidate was evaluated at the concept geometry (L = 24 in, d = 0.5 in, maximum stress 45.8 ksi at the step). Only AISI 4340 passes every requirement.
+I ealuated each material using my chosen geometry, and from the candiate materials, only AISI 4340 passes every requirement.
 
 | Material | $$\delta$$ (in) | $$X_o$$ | $$X_K$$ | $$X_S$$ | Weight (lb) | Result |
 |:---|---:|---:|---:|---:|---:|:---:|
@@ -306,7 +306,7 @@ Each candidate was evaluated at the concept geometry (L = 24 in, d = 0.5 in, max
 | P20 (mold) | 1.08 | 2.27 | 1.32 | 0.68 | 1.48 | **Fail** (crack, fatigue) |
 | *Requirement* | *≥ 1* | *≥ 2* | *≥ 2* | *≥ 1.5* | — | — |
 
-4340 offers the best overall combination of yield strength, fracture toughness and fatigue strength among the candidates, at the lowest price. Fatigue is its limiting requirement.
+AISI 4340 offers the best overall combination of yield strength, fracture toughness and fatigue strength among the candidates, at the lowest price. Fatigue is its limiting requirement.
 
 ### Final Design Hand Calculations
 
@@ -466,17 +466,13 @@ Weight and cost
 | Fresh-water durability | Acceptable | Acceptable |
 | Recycled fraction in current supply | — | 40% |
 
-The final design is 0.44 lb heavier than the baseline because the handle is longer, but its material cost is about one fifth of the baseline's ($1.32 vs. $6.26) because low-alloy 4340 is far cheaper than M42 tool steel. 4340 is recyclable and functionally recyclable, meaning it can be recycled back into the same grade, and about 40% of current supply is recycled material. Its fresh-water durability is rated acceptable, the same as the baseline; for use in a shop environment the wrench would be given a corrosion-resistant finish such as black oxide or chrome plating, as is standard for steel hand tools. 4340 forms well (hot and cold forming are rated excellent), but in the quenched and tempered condition its recommended machining speed is low (34 sfm), so in production the handle would be machined or forged before the final heat treatment.
-
-### How the Wrench Indicates Torque
-
-Like a classic beam-type torque wrench, this design would use a separate pointer rod fixed to the drive block that runs parallel to the handle but carries no load, so it stays straight while the handle bends. A scale mounted on the handle near the grip moves past the pointer tip, and the user reads torque from the pointer's position on the scale. Because the deflection is linear in the torque ($$\delta \propto T$$), the scale is linear: the handle deflects about 1.08 in at 600 in-lbf, or about 0.18 in per 100 in-lbf. The 1 in minimum deflection requirement makes sure the graduations are far enough apart to read. The pointer and scale were not modeled in CAD or FEM because they carry no load and do not affect the handle's stress or deflection.
+The final design is 0.44 lb heavier than the baseline because the handle is longer, but its material cost is about one fifth of the baseline's ($1.32 vs. $6.26) because low-alloy 4340 is far cheaper than M42 tool steel. 4340 is recyclable and functionally recyclable, meaning it can be recycled back into the same grade, and about 40% of current supply is recycled material. Its fresh-water durability is rated acceptable, the same as the baseline. For use in a shop environment I would give the wrench a corrosion-resistant finish for maximum durability.
 
 ## CAD Model
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Wrench.png' | relative_url }}" alt="Fusion 360 CAD model of the final torque wrench design" width="600">
-  <figcaption>Figure 9: CAD model of the final design in Fusion 360. The handle ends at the load point (x = L) for analysis; a production wrench would extend past L to form a grip. The drive is modeled as a 3/8 in square prism; a production drive would add edge chamfers and a detent ball.</figcaption>
+  <figcaption>Figure 9: CAD model of the final design in Fusion 360. The drive is modeled as a 3/8 in square prism.</figcaption>
 </figure>
 
 | Feature | Variable | Value |
@@ -496,7 +492,7 @@ Like a classic beam-type torque wrench, this design would use a separate pointer
 
 ## FEM of Improved Design
 
-The final design was imported into Ansys Discovery as a STEP file from Fusion 360, set up, and transferred to Ansys Mechanical. The material is AISI 4340 with E = 29.7 Msi. The drive faces are fixed and a 25 lbf lateral force (y direction) is applied to the handle end face at L = 24 in. The mesh uses a 0.05 in element size with quadratic elements. Results are the normal stress along the handle (x) and the directional deformation in the load direction (y), shown at true scale.
+I imported the final design into Ansys Discovery as a STEP file from Fusion 360, set up, and then transferred to Ansys Mechanical. I wasn't able to find the same material I picked from Granta in Ansys, so I chose a different tempering temperature for the same material and adjusted material properties as neccesary. The drive faces are fixed and a 25 lbf lateral force is applied to the handle end face at L = 24 in, which gives the required torque of 600 lbfin. I used a mesh with a 0.05 in element size with quadratic elements. Results are the normal stress along the handle and the directional deformation in the load direction, shown below at true scale.
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Boundary_Conditions_My_Wrench.png' | relative_url }}" alt="Boundary conditions for the final design in Ansys Mechanical" width="600">
@@ -525,11 +521,11 @@ Unlike the baseline, the peak stress here is not a singularity: the 0.06 in fill
 
 ## Conclusion
 
-The baseline M42 wrench failed the deflection requirement (0.42 in) and the crack growth requirement ($$X_K = 1.06$$). Both failures came from M42's low fracture toughness relative to its stiffness, which limits how much stress, and therefore deflection, the handle can safely carry.
+I found that the baseline M42 wrench failed the deflection requirement and the crack growth requirement. Both failures came from M42's low fracture toughness relative to its stiffness, which limits how much stress, and therefore deflection, the handle can safely carry.
 
-The improved design fixes this by switching to AISI 4340, which has nearly five times the fracture toughness of M42, and by lengthening the handle to 24 in with a round section so it bends more. On nominal stresses, the final design meets every requirement: 1.08 in of deflection (1.10 in in FEM), $$X_o = 3.88$$, $$X_K = 3.95$$ and $$X_S = 1.64$$ at $$10^7$$ cycles. It also costs about one fifth as much as the baseline.
+My improved design fixes this by switching to AISI 4340, which has nearly five times the fracture toughness of M42, and by lengthening the handle to 24 in with a round section so it bends more. On nominal stresses, my final design meets every requirement: 1.08 in of deflection, $$X_o = 3.88$$, $$X_K = 3.95$$ and $$X_S = 1.64$$ at $$10^7$$ cycles. I also made it cost about one fifth as much as the baseline.
 
-The main remaining limitation is the stress concentration at the fillet between the handle and the block. FEM shows a 64.7 ksi peak there, giving a fatigue safety factor of 1.38 at $$10^5$$ cycles, slightly below the 1.5 requirement. A production version would increase the fillet radius to about 0.125 in to bring this above 1.5, and would add a mesh convergence check at the fillet to confirm the peak value.
+The main remaining limitation is the stress concentration at the fillet between the handle and the block. FEM shows a 64.7 ksi peak there, giving a fatigue safety factor of 1.38 at $$10^5$$ cycles, slightly below the 1.5 requirement. For a production version, I would increase the fillet radius to about 0.125 in to bring this above 1.5, and I would add a mesh convergence check at the fillet to confirm the peak value.
 
 ## Reflection Questions
 **1. What other environmental, economic, safety or aesthetic factors would you consider in a design that you were going to manufacture and sell?**
