@@ -429,6 +429,19 @@ Weight and cost
 | Weight | 1.48 lb | — | — |
 | Material cost | $1.32 (baseline M42: $6.26) | — | — |
 
+### Weight, Cost and Environmental Summary
+
+| | Baseline (M42) | Final design (AISI 4340, Q&T 425°C) |
+|:---|:---:|:---:|
+| Weight | 1.04 lb | 1.48 lb |
+| Material price | ≈ $6/lb | $0.63–0.89/lb |
+| Material cost | $6.26 | $1.32 |
+| Recyclable | Yes | Yes (also functionally recyclable) |
+| Fresh-water durability | Acceptable | Acceptable |
+| Recycled fraction in current supply | — | 40% |
+
+The final design is 0.44 lb heavier than the baseline because the handle is longer, but its material cost is about one fifth of the baseline's ($1.32 vs. $6.26) because low-alloy 4340 is far cheaper than M42 tool steel. 4340 is recyclable and functionally recyclable, meaning it can be recycled back into the same grade, and about 40% of current supply is recycled material. Its fresh-water durability is rated acceptable, the same as the baseline; for use in a shop environment the wrench would be given a corrosion-resistant finish such as black oxide or chrome plating, as is standard for steel hand tools. 4340 forms well (hot and cold forming are rated excellent), but in the quenched and tempered condition its recommended machining speed is low (34 sfm), so in production the handle would be machined or forged before the final heat treatment.
+
 ## CAD Model
 
 <figure>
