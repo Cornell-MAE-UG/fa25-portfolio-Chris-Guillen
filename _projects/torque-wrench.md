@@ -135,11 +135,11 @@ $$W = \rho b h L, \qquad \text{Cost} = W \times (\$/\text{lb})$$
 | $$P$$ | 37.5 lbf | — | — |
 | $$I$$ | 3.797e-3 in<sup>4</sup> | — | — |
 | $$\sigma_{max}$$ | 35.56 ksi | — | — |
-| $$\delta$$ | 0.421 in | >= 1 in | Fail |
-| $$X_o$$ | 10.4 | >= 2 | Pass |
-| $$K_I$$ | 14.1 ksi*sqrt(in) | — | — |
-| $$X_K$$ | 1.06 | >= 2 | Fail |
-| $$X_S$$ | 4.22 | >= 1.5 | Pass |
+| $$\delta$$ | 0.421 in | ≥ 1 in | Fail |
+| $$X_o$$ | 10.4 | ≥ 2 | Pass |
+| $$K_I$$ | 14.1 ksi√in | — | — |
+| $$X_K$$ | 1.06 | ≥ 2 | Fail |
+| $$X_S$$ | 4.22 | ≥ 1.5 | Pass |
 | Weight | 1.04 lb | — | — |
 | Cost | $6.26 | — | — |
 
@@ -258,7 +258,7 @@ Using this design and the same assumptions as earlier, I modeled the wrench as a
 The following are the changes I made:
 
 - Increased handle length from L = 16 in to L = 24 in since deflection scales with L²
-- Widened rectangular block from h = 0.45 in to h = 0.75 in (b = 0.5 in) because the bending moment is largest at the drive L
+- Widened rectangular block from h = 0.45 in to h = 0.75 in (b = 0.5 in) because the bending moment is largest at the drive
 - Round handle with d = 0.5 in, matching the block thickness b so it sits flush; it is easy to grip and machine, and it is the part designed to flex.
 
 ### Material Selection
@@ -311,6 +311,8 @@ I ealuated each material using my chosen geometry, and from the candiate materia
 | *Requirement* | *≥ 1* | *≥ 2* | *≥ 2* | *≥ 1.5* | — | — |
 
 AISI 4340 offers the best overall combination of yield strength, fracture toughness and fatigue strength among the candidates, at the lowest price. Fatigue is its limiting requirement.
+
+P20 passed the Granta screens only because its fracture toughness and fatigue strength ranges overlap the limits. At the low-end values used here it fails both.
 
 ### Final Design Hand Calculations
 
@@ -491,7 +493,7 @@ The final design is 0.44 lb heavier than the baseline because the handle is long
 | Block thickness | $$b$$ | 0.5 in |
 | Round handle diameter | $$d$$ | 0.5 in |
 | Fillet radius at step | $$r_f$$ | 0.06 in |
-| Square drive size | $$a$$ | 0.375 in |
+| Square drive size | $$d_l$$ | 0.375 in |
 | Drive height above block | $$H_d$$ | 0.44 in |
 | Total length (drive center to handle end) | — | 24 in |
 | Weight | $$W$$ | 1.48 lb |
