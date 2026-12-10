@@ -6,16 +6,17 @@ description: Designing a torque wrench for Mechanics of Materials
 technologies: Ansys Discovery, Ansys Mechanical, Fusion 360, Granta, GoodNotes
 image: /assets/images/Torque Wrench/Wrench.png
 imagealt: Final torque wrench design
+hide_header_image: true
 ---
 
 ## Introduction
+
+This project was to design a 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. The first step was to analyze the baseline design shown in Figure 1 by hand and with FEM, then use those results to design an improved wrench that meets the following requirements: deflection of at least 1 in at the rated torque, $$X_o \geq 2$$ for strength, $$X_K \geq 2$$ for crack growth from a 0.04 in crack, and $$X_S \geq 1.5$$ for fatigue at $$10^5$$ cycles of fully reversed loading.
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Generic_Design.png' | relative_url }}" alt="Schematic of the baseline torque wrench" width="600">
   <figcaption>Figure 1: Schematic of the baseline torque wrench.</figcaption>
 </figure>
-
-This project was to design a 3/8 in drive, horizontally indicating torque wrench rated for 600 in-lbf. The first step was to analyze the baseline design shown above by hand and with FEM, then use those results to design an improved wrench that meets the following requirements: deflection of at least 1 in at the rated torque, $$X_o \geq 2$$ for strength, $$X_K \geq 2$$ for crack growth from a 0.04 in crack, and $$X_S \geq 1.5$$ for fatigue at $$10^5$$ cycles of fully reversed loading.
 
 ### Abstract
 
