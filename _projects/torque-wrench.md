@@ -108,7 +108,11 @@ Strength:
 
 $$X_o = \frac{\sigma_u}{\sigma_{max}}$$
 
-(brittle failure criterion: $$X \equiv \sigma_u / \max(|\sigma_1|, |\sigma_2|)$$, which reduces to this for uniaxial bending).
+(brittle failure criterion:
+
+$$X \equiv \sigma_u / \max(|\sigma_1|, |\sigma_2|)$$
+
+which reduces to this for uniaxial bending).
 
 Crack growth (edge crack in bending, Dowling Fig. 8.13a), where S is the nominal bending stress (the stress without a crack, $$S = \sigma_{max}$$ from beam theory) and F = 1.12 from Dowling Fig. 8.13a:
 
