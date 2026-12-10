@@ -349,16 +349,16 @@ The script below implements these equations with the 4340 Granta low-end values.
 ```python
 from math import sqrt, pi
 
-# ---- Material inputs (Granta low-end values) ----
+# Mateiral
 name = "AISI 4340, oil quenched & tempered at 425C"
 E = 29.7e6          # Young's modulus (psi)
 su = 178e3          # yield strength (psi)
 KIC = 71.9e3        # fracture toughness (psi * sqrt(in))
 sfatigue = 75.3e3   # fatigue strength at 10^7 cycles, R = -1 (psi)
 rho = 0.283         # density (lb/in^3)
-cost_per_lb = 0.889   # high end of Granta range, $/lb (conservative)
+cost_per_lb = 0.889   # high end of Granta range, $/lb
 
-# ---- Geometry inputs ----
+# Geometry
 M = 600.0           # rated torque (lbf-in)
 L = 24.0            # length from drive to where load is applied (in)
 L_flat = 1.5        # drive center to the step where the handle turns round (in)
@@ -369,39 +369,39 @@ block_back = 0.5    # block length behind the drive center (in)
 drive = 0.375       # square drive size (in)
 drive_h = 0.44      # drive height above the block (in)
 
-# ---- Requirements ----
+# reqs
 a = 0.04            # assumed crack depth (in)
 X_strength_req = 2.0
 X_crack_req = 2.0
 X_fatigue_req = 1.5
 deflection_req = 1.0
 
-# ---- Section properties ----
+# sections propreties
 I_flat = b * h**3 / 12      # flat section (in^4)
 c_flat = h / 2
 I_round = pi * d**4 / 64    # round section (in^4)
 c_round = d / 2
 
-# ---- Loads ----
+# load
 P = M / L                       # force at the load point (lbf)
 M_drive = P * L                 # moment at the drive, inside the flat section
 M_step = P * (L - L_flat)       # moment where the handle turns round
 
-# ---- Stresses (sigma = M c / I) ----
+# stress
 sigma_flat = M_drive * c_flat / I_flat
 sigma_round = M_step * c_round / I_round
 sigma_max = max(sigma_flat, sigma_round)
 
-# ---- Load point deflection for a two-part cantilever ----
+# deflection for cantilever
 deflection = P / (3 * E) * ((L**3 - (L - L_flat)**3) / I_flat + (L - L_flat)**3 / I_round)
 
-# ---- Safety factors (use the worst stress) ----
+# FoS
 X_strength = su / sigma_max
 K_I = 1.12 * sigma_max * sqrt(pi * a)
 X_crack = KIC / K_I
 X_fatigue = sfatigue / sigma_max
 
-# ---- Weight and cost ----
+# weigth + cost
 volume_block = b * h * (block_back + L_flat)
 volume_drive = drive * drive * drive_h
 volume_handle = pi * d**2 / 4 * (L - L_flat)
@@ -417,7 +417,7 @@ def check(value, required):
         return "FAIL"
 
 
-# ---- Print results ----
+# results
 print("Material:", name)
 print("Stress and deflection")
 print("  stress in flat section =", round(sigma_flat / 1000, 2), "ksi")
