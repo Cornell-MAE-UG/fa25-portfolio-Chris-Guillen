@@ -9,6 +9,8 @@ image: /assets/images/fluid-dissection.jpg
 
 proper write-up of the fluid mechanics is on its way but the deadline showed up before i could get to it yayayayaya.
 
+<div style="clear: both;"></div>
+
 ## Videos
 
 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; margin-bottom: 1.5em;">
