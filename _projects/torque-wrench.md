@@ -4,7 +4,7 @@ order: 6
 title: Torque Wrench Project
 description: Designing a torque wrench for Mechanics of Materials
 technologies: Ansys Discovery, Ansys Mechanical, Fusion 360, Granta, GoodNotes
-image: /assets/images/Torque Wrench/Wrench.png
+image: /assets/images/Torque Wrench/Front_Page.png
 imagealt: Final torque wrench design
 hide_header_image: true
 ---
