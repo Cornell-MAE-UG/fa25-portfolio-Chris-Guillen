@@ -7,11 +7,15 @@ technologies: [MATLAB, Control System Toolbox, GNU Octave]
 image: /assets/images/system-dynamics/garc.jpg
 ---
 
- Our group modeled and simulated controlling a GARC-class uncrewed surface vessel [1], [2]. My part was the state-space model of the boat's forward position, the comparison of P and PD control, and an interactive MATLAB simulator.
+<div style="overflow: hidden;" markdown="1">
 
+Our group modeled and simulated controlling a GARC-class uncrewed surface vessel [1], [2]. My part was the state-space model of the boat's forward position, the comparison of P and PD control, and an interactive MATLAB simulator.
 
 Report: [MAE 3260 Final Group Work Report (PDF)]({{ '/assets/files/MAE3260_FinalGroupWork_Report.pdf' | relative_url }})
 
+</div>
+
+<div style="clear: both;"></div>
 
 ## My Part: State Space, P, and PD Control
 
