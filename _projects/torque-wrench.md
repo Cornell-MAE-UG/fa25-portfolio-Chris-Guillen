@@ -209,7 +209,7 @@ Safety factor results
 
 ## Baseline FEM Analysis
 
-I set up the baseline geometry in Ansys Discovery and transferred to Ansys Mechanical for solving and probing, and the simulation uses M42 steel properties. The drive faces are fixed, representing the clamped drive, and a 37.5 lbf lateral force is applied to the end face to get the 600 lb in reequirement. The mesh uses a fixed sizing with a 0.06 in maximum face size and a 1.2 growth rate, giving several elements across the 0.45 in width. Results reported are the normal stress along the handle axis (z) and the directional deformation in the load direction (x).
+I set up the baseline geometry in Ansys Discovery and transferred to Ansys Mechanical for solving and probing, and the simulation uses M42 steel properties. The drive faces are fixed, representing the clamped drive, and a 37.5 lbf lateral force is applied to the end face to get the 600 lbf-in requirement. The mesh uses a fixed sizing with a 0.06 in maximum face size and a 1.2 growth rate, giving several elements across the 0.45 in width. Results reported are the normal stress along the handle axis (z) and the directional deformation in the load direction (x).
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Baseline_Ansys_Stress.png' | relative_url }}" alt="Ansys Mechanical normal stress along the handle of the baseline wrench" width="600">
@@ -237,11 +237,11 @@ I set up the baseline geometry in Ansys Discovery and transferred to Ansys Mecha
 
 ### Design Approach
 
-The baseline failed the deflection and crack growth requirements. My approach to the imporved design was to choose a different geometry, then select a material for that geometry, and check it passes the requirements.
+The baseline failed the deflection and crack growth requirements. My approach to the improved design was to choose a different geometry, then select a material for that geometry, and check it passes the requirements.
 
 ### Concept Geometry
 
-I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture, and is also easier to grip and is more ergonomic. It is a solid body torque wrench with a flatter rectangular section at the top for the drive, similar how wrenches have a different shaped drive head. Here is a schematic of my design:
+I chose a basic cylindrical design for my torque wrench due to how easy it is to manufacture, and is also easier to grip and is more ergonomic. It is a solid body torque wrench with a flatter rectangular section at the top for the drive, similar to how wrenches have a different shaped drive head. Here is a schematic of my design:
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/My_Torque_Wrench.png' | relative_url }}" alt="Sketch of the improved torque wrench design: rectangular block at the drive with a round handle" width="600">
@@ -300,7 +300,7 @@ Granta gives a range for each material property, so I used the low range of each
 
 ### Candidate Check at the Concept Geometry
 
-I ealuated each material using my chosen geometry, and from the candiate materials, only AISI 4340 passes every requirement.
+I evaluated each material using my chosen geometry, and from the candidate materials, only AISI 4340 passes every requirement.
 
 | Material | $$\delta$$ (in) | $$X_o$$ | $$X_K$$ | $$X_S$$ | Weight (lb) | Result |
 |:---|---:|---:|---:|---:|---:|:---:|
@@ -350,7 +350,7 @@ The script below implements these equations with the 4340 Granta low-end values.
 ```python
 from math import sqrt, pi
 
-# Mateiral
+# Material
 name = "AISI 4340, oil quenched & tempered at 425C"
 E = 29.7e6          # Young's modulus (psi)
 su = 178e3          # yield strength (psi)
@@ -377,7 +377,7 @@ X_crack_req = 2.0
 X_fatigue_req = 1.5
 deflection_req = 1.0
 
-# sections propreties
+# sections properties
 I_flat = b * h**3 / 12      # flat section (in^4)
 c_flat = h / 2
 I_round = pi * d**4 / 64    # round section (in^4)
@@ -402,7 +402,7 @@ K_I = 1.12 * sigma_max * sqrt(pi * a)
 X_crack = KIC / K_I
 X_fatigue = sfatigue / sigma_max
 
-# weigth + cost
+# weight + cost
 volume_block = b * h * (block_back + L_flat)
 volume_drive = drive * drive * drive_h
 volume_handle = pi * d**2 / 4 * (L - L_flat)
@@ -499,7 +499,7 @@ The final design is 0.44 lb heavier than the baseline because the handle is long
 
 ## FEM of Improved Design
 
-I imported the final design into Ansys Discovery as a STEP file from Fusion 360, set up, and then transferred to Ansys Mechanical. I wasn't able to find the same material I picked from Granta in Ansys, so I chose a different tempering temperature for the same material and adjusted material properties as neccesary. The drive faces are fixed and a 25 lbf lateral force is applied to the handle end face at L = 24 in, which gives the required torque of 600 lbfin. I used a mesh with a 0.05 in element size with quadratic elements. Results are the normal stress along the handle and the directional deformation in the load direction, shown below at true scale.
+I imported the final design into Ansys Discovery as a STEP file from Fusion 360, set up, and then transferred to Ansys Mechanical. I wasn't able to find the same material I picked from Granta in Ansys, so I chose a different tempering temperature for the same material and adjusted material properties as necessary. The drive faces are fixed and a 25 lbf lateral force is applied to the handle end face at L = 24 in, which gives the required torque of 600 lbf-in. I used a mesh with a 0.05 in element size with quadratic elements. Results are the normal stress along the handle and the directional deformation in the load direction, shown below at true scale.
 
 <figure>
   <img src="{{ '/assets/images/Torque Wrench/Boundary_Conditions_My_Wrench.png' | relative_url }}" alt="Boundary conditions for the final design in Ansys Mechanical" width="600">
@@ -541,7 +541,7 @@ The wrench cannot look chopped because otherwise people would not buy it. The or
 
 **2. What additional information, knowledge and skills would you need to acquire to fully design, cost and manufacture such a torque wrench?**
 
-I would like to be able to create proper engineering drawings so that the manufacturer does not have to make any guesses as to what my intended design was. I also would like how to learn how to use ANSYS better for iteration, and how to select materials from Granta directly in Ansys. It would also be beneficial to learn how to draw better so that I can iterate designs a lot faster. Learning which tempering, heat treatment, and cold forming or other metal processing methods to use would also facilitate material selection significantly as well. 
+I would like to be able to create proper engineering drawings so that the manufacturer does not have to make any guesses as to what my intended design was. I would also like to learn how to use ANSYS better for iteration, and how to select materials from Granta directly in Ansys. It would also be beneficial to learn how to draw better so that I can iterate designs a lot faster. Learning which tempering, heat treatment, and cold forming or other metal processing methods to use would also facilitate material selection significantly as well. 
 
 
 
@@ -551,6 +551,6 @@ It is very important to talk to engineers and senior engineers around you who ha
 
 **4. As you consider the above questions, why do you think that lifelong learning is essential for engineers? How do you envision yourself approaching continuous learning throughout your career?**
 
-Lifelong learning is crucial because you will never be able to understand everything in its entirety, and having multiple ideas to pull from is important to be able to create new things or create systems between ideas you may have never even thought possible.I envision myself approaching continuous learning by making a delibaerate effort to learn something everyday. Thus would require talking to everyone around me and learning from their specific interest. This would also require me spending time on my own, outside of what is required. 
+Lifelong learning is crucial because you will never be able to understand everything in its entirety, and having multiple ideas to pull from is important to be able to create new things or create systems between ideas you may have never even thought possible. I envision myself approaching continuous learning by making a deliberate effort to learn something everyday. This would require talking to everyone around me and learning from their specific interest. This would also require me spending time on my own, outside of what is required. 
 
 
